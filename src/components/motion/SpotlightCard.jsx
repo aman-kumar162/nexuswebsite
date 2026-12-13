@@ -1,0 +1,30 @@
+import React, { useRef } from 'react';
+
+export default function SpotlightCard({
+  children,
+  className = '',
+  style = {},
+  spotlightColor = 'rgba(255, 59, 0, 0.14)'
+}) {
+  const cardRef = useRef(null);
+
+  const handleMouseMove = (e) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    el.style.setProperty('--spotlight-color', spotlightColor);
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      className={`nf-spotlight-card ${className}`}
+      style={style}
+    >
+      {children}
+    </div>
+  );
+}

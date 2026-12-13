@@ -1,13 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  Boxes,
-  Globe,
-  Cpu,
   Box,
-  Layers,
-  Gamepad2,
   ArrowRight,
-  ArrowLeft,
   ArrowUpRight,
   CheckCircle2,
   Star,
@@ -15,18 +9,19 @@ import {
   MapPin,
   Clock,
   Send,
-  Search,
-  Sparkles,
-  ShieldCheck,
-  LayoutGrid,
-  Triangle,
-  FileCode2,
-  X,
-  Menu,
-  PackageOpen,
-  ExternalLink
+  LayoutGrid
 } from 'lucide-react';
-import { STUDIO_METRICS, CORE_SERVICES, PORTFOLIO_PROJECTS, TESTIMONIALS, LIBRARY_ASSETS } from '../data/studioData';
+import { STUDIO_METRICS, CORE_SERVICES, PORTFOLIO_PROJECTS, TESTIMONIALS } from '../data/studioData';
+import SquaresGrid from '../components/motion/SquaresGrid';
+import DecryptedText from '../components/motion/DecryptedText';
+import RevealText from '../components/motion/RevealText';
+import CountUp from '../components/motion/CountUp';
+import SpotlightCard from '../components/motion/SpotlightCard';
+import RevealOnScroll from '../components/motion/RevealOnScroll';
+import StudioMarquee from '../components/motion/StudioMarquee';
+import RotatingText from '../components/motion/RotatingText';
+import HeroViewport from '../components/HeroViewport';
+import PipelineBlueprint from '../components/PipelineBlueprint';
 
 export default function HomePage({
   onOpenPortfolio,
@@ -57,7 +52,7 @@ export default function HomePage({
   }, [prefillInquiry, clearPrefillInquiry]);
 
   const filteredProjects = useMemo(() => {
-    if (portfolioFilter === 'all') return PORTFOLIO_PROJECTS;
+    if (portfolioFilter === 'all') return PORTFOLIO_PROJECTS.filter((p) => p.featured);
     return PORTFOLIO_PROJECTS.filter((p) => p.category === portfolioFilter);
   }, [portfolioFilter]);
 
@@ -74,176 +69,231 @@ export default function HomePage({
 
   return (
     <div className="nf-fade-in">
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO SECTION — SWISS PAPER BAND WITH KINETIC TYPE & LIVE 3D VIEWPORT */}
       <header id="top" className="nf-hero">
-        <div className="container">
-          <div className="row align-items-center gy-5">
+        <SquaresGrid />
+        <div className="container nf-hero-content">
+          <div className="row align-items-center gy-5 mb-5">
             <div className="col-lg-7">
-              <span className="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 px-3 py-2 rounded-pill mb-3 fw-medium d-inline-flex align-items-center">
-                <Sparkles size={15} className="me-2" />
-                Full-Cycle Digital & Interactive Engineering
-              </span>
-              <h1 className="display-4 fw-bold mb-3 lh-sm">
-                We Build Scalable Software, 3D Worlds & Interactive Games
+              <div className="nf-eyebrow nf-muted-light mb-3">
+                <span className="nf-dot" aria-hidden="true" />
+                <DecryptedText text="Index 01 — Full-Cycle Digital & 3D Engineering" />
+              </div>
+
+              <h1 className="display-4 fw-bold lh-sm mb-3" style={{ letterSpacing: '-0.03em' }}>
+                <RevealText
+                  as="span"
+                  text="We Engineer & Ship"
+                  className="d-block"
+                  staggerMs={45}
+                />
+                <RotatingText
+                  words={[
+                    'Scalable Software',
+                    'Real-Time 3D Worlds',
+                    'Unity XR Systems',
+                    'Multiplayer Games'
+                  ]}
+                  intervalMs={2600}
+                />
               </h1>
-              <p className="lead text-light text-opacity-75 mb-4 pe-lg-4">
-                From enterprise web applications and custom software architectures to real-time Unity experiences and production-ready 3D assets.
+
+              <p className="nf-muted-light mb-4 pe-lg-4" style={{ fontSize: '0.98rem', maxWidth: '540px' }}>
+                From enterprise cloud platforms and custom ERP architectures to calibrated 4K PBR pipelines, Unity simulations, and cross-platform games.
               </p>
-              <div className="d-flex flex-wrap gap-3">
-                <a
-                  href="#portfolio"
-                  className="btn btn-primary btn-lg px-4 py-3 rounded-3 fw-semibold shadow"
-                >
+
+              <div className="d-flex flex-wrap gap-2">
+                <a href="#portfolio" className="btn btn-nf-ink px-4 py-2 fw-semibold">
                   Explore Portfolio
                 </a>
                 <button
                   type="button"
                   onClick={onOpenLibrary}
-                  className="btn btn-outline-light btn-lg px-4 py-3 rounded-3 fw-semibold d-inline-flex align-items-center"
+                  className="btn btn-nf-outline-ink px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2"
                 >
-                  <Box size={20} className="me-2 text-info" />
-                  Browse 3D Asset Library
+                  <Box size={16} />
+                  Browse 3D Library <ArrowUpRight size={15} />
                 </button>
               </div>
             </div>
 
-            {/* Studio Stats Grid */}
             <div className="col-lg-5">
-              <div className="p-4 rounded-4 bg-white bg-opacity-10 border border-light border-opacity-10 shadow-lg">
-                <div className="row g-3 text-center">
-                  {STUDIO_METRICS.map((metric) => (
-                    <div className="col-6" key={metric.label}>
-                      <div className="p-3 p-sm-4 rounded-4 nf-metric-card h-100">
-                        <h2 className={`fw-bold mb-1 ${metric.colorClass}`}>
-                          {metric.value}
-                        </h2>
-                        <small className="text-light text-opacity-75 d-block">
-                          {metric.label}
-                        </small>
-                      </div>
-                    </div>
-                  ))}
+              <HeroViewport onOpenLibrary={onOpenLibrary} />
+            </div>
+          </div>
+
+          {/* Architectural Telemetry Strip */}
+          <div className="nf-metric-panel nf-wireframe-grid overflow-hidden">
+            <div
+              className="d-flex justify-content-between align-items-center px-3 px-sm-4 py-2 border-bottom nf-rule-light nf-mono nf-muted-light"
+              style={{ fontSize: '0.72rem', backgroundColor: 'var(--nf-surface)' }}
+            >
+              <DecryptedText text="VIEWPORT // STUDIO_PIPELINE_METRICS" />
+              <span className="d-inline-flex align-items-center gap-2">
+                <span className="nf-dot" aria-hidden="true" />
+                <DecryptedText text="LIVE PRODUCTION" />
+              </span>
+            </div>
+
+            <div className="row g-0">
+              {STUDIO_METRICS.map((metric, idx) => (
+                <div className="col-6 col-md-3 nf-metric-cell p-3 p-sm-4" key={metric.label}>
+                  <div className="nf-mono nf-muted-light mb-2" style={{ fontSize: '0.7rem' }}>
+                    0{idx + 1}
+                  </div>
+                  <div className="display-6 fw-bold mb-1" style={{ letterSpacing: '-0.02em' }}>
+                    <CountUp value={metric.value} />
+                  </div>
+                  <div className="small nf-muted-light">{metric.label}</div>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
       </header>
 
-      {/* 2. ABOUT US SECTION */}
-      <section id="about" className="py-5 bg-white">
+      {/* STUDIO STACK MARQUEE TICKER */}
+      <StudioMarquee />
+
+      {/* 2. ABOUT US SECTION — CRISP WHITE BAND WITH INTERACTIVE PIPELINE BLUEPRINT */}
+      <section id="about" className="py-5 nf-band-white">
         <div className="container py-4">
           <div className="row align-items-center gy-4">
             <div className="col-lg-6">
-              <div className="position-relative">
-                <img
-                  src="https://placehold.co/640x430/0f172a/38bdf8?text=NexusForge+Engineering+%26+3D+Pipeline"
-                  alt="NexusForge Engineering and 3D Studio"
-                  className="img-fluid rounded-4 shadow"
-                />
-                <div className="position-absolute bottom-0 start-0 m-3 p-3 rounded-3 bg-dark text-white border border-secondary border-opacity-25 d-none d-sm-block shadow">
-                  <div className="d-flex align-items-center gap-2">
-                    <ShieldCheck size={26} className="text-info flex-shrink-0" />
-                    <div>
-                      <div className="fw-bold small">Production-Tested Pipelines</div>
-                      <div className="text-secondary" style={{ fontSize: '0.75rem' }}>
-                        Clean code architecture & calibrated 4K PBR workflows
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <RevealOnScroll>
+                <PipelineBlueprint />
+              </RevealOnScroll>
             </div>
 
             <div className="col-lg-6 ps-lg-5">
-              <span className="text-primary fw-bold text-uppercase small">About Us</span>
-              <h2 className="fw-bold display-6 mt-1 mb-3">
-                Bridging Enterprise Software Engineering with Real-Time 3D
-              </h2>
-              <p className="text-muted mb-4">
+              <div className="nf-eyebrow nf-muted-light mb-2">
+                <span className="nf-dot" aria-hidden="true" />
+                <DecryptedText text="About Studio" />
+              </div>
+              <RevealText
+                as="h2"
+                text="Bridging Enterprise Software Engineering with Real-Time 3D"
+                className="fw-bold display-6 mt-1 mb-3"
+                style={{ letterSpacing: '-0.02em' }}
+                staggerMs={35}
+              />
+              <p className="nf-muted-light mb-4">
                 We are a multidisciplinary technology studio combining full-stack software engineering with interactive 3D and game production. Whether you need a high-throughput cloud platform or an optimized Unity simulation, our teams deliver clean code and production-tested pipelines.
               </p>
-              <div className="d-flex flex-column gap-3">
-                <div className="d-flex align-items-start gap-3">
-                  <CheckCircle2 size={20} className="text-primary mt-1 flex-shrink-0" />
-                  <div>
-                    <strong className="d-block">Agile, Milestone-Driven Development</strong>
-                    <span className="text-muted small">
-                      Transparent sprint demos, CI/CD delivery, and clear technical documentation at every stage.
-                    </span>
-                  </div>
-                </div>
-                <div className="d-flex align-items-start gap-3">
-                  <CheckCircle2 size={20} className="text-primary mt-1 flex-shrink-0" />
-                  <div>
-                    <strong className="d-block">Dedicated In-House 3D Asset Library</strong>
-                    <span className="text-muted small">
-                      Accelerate prototyping and visual production with our modular repository of game-ready assets.
-                    </span>
-                  </div>
-                </div>
-                <div className="d-flex align-items-start gap-3">
-                  <CheckCircle2 size={20} className="text-primary mt-1 flex-shrink-0" />
-                  <div>
-                    <strong className="d-block">Cross-Platform Deployment</strong>
-                    <span className="text-muted small">
-                      Seamless builds across Web, Windows, iOS, Android, XR headsets, and WebGL browsers.
-                    </span>
-                  </div>
-                </div>
+
+              <div className="border-top nf-rule-light">
+                {[
+                  {
+                    num: '01',
+                    title: 'Agile, Milestone-Driven Development',
+                    desc: 'Transparent sprint demos, CI/CD delivery, and clear technical documentation at every stage.'
+                  },
+                  {
+                    num: '02',
+                    title: 'Dedicated In-House 3D Asset Library',
+                    desc: 'Accelerate prototyping and visual production with our modular repository of game-ready assets.'
+                  },
+                  {
+                    num: '03',
+                    title: 'Cross-Platform Deployment',
+                    desc: 'Seamless builds across Web, Windows, iOS, Android, XR headsets, and WebGL browsers.'
+                  }
+                ].map((item, idx) => (
+                  <RevealOnScroll key={item.num} delayMs={idx * 70}>
+                    <div className="py-3 border-bottom nf-rule-light d-flex align-items-start gap-3">
+                      <span className="nf-mono fw-bold nf-vermilion small pt-1">{item.num}</span>
+                      <div>
+                        <strong className="d-block">{item.title}</strong>
+                        <span className="nf-muted-light small">{item.desc}</span>
+                      </div>
+                    </div>
+                  </RevealOnScroll>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. CORE DEVELOPMENT SERVICES (5 PILLARS) */}
-      <section id="services" className="py-5 bg-light">
+      {/* 3. CORE DEVELOPMENT SERVICES — JET BLACK EDITORIAL ROWS BAND */}
+      <section id="services" className="py-5 nf-band-ink">
         <div className="container py-4">
-          <div className="text-center mb-5">
-            <span className="text-primary fw-bold text-uppercase small">What We Do</span>
-            <h2 className="fw-bold display-6 mt-1">Core Development Services</h2>
-            <p className="text-muted mx-auto" style={{ maxWidth: '620px' }}>
-              End-to-end engineering across web platforms, custom enterprise software, and interactive 3D & game ecosystems.
+          <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
+            <div>
+              <div className="nf-eyebrow nf-muted-dark mb-2">
+                <span className="nf-dot" aria-hidden="true" />
+                <DecryptedText text="Capabilities // 05 Disciplines" />
+              </div>
+              <RevealText
+                as="h2"
+                text="Core Development Services"
+                className="fw-bold display-6 mb-0"
+                style={{ letterSpacing: '-0.02em' }}
+                staggerMs={45}
+              />
+            </div>
+            <p className="nf-muted-dark mb-0 small" style={{ maxWidth: '420px' }}>
+              End-to-end engineering across web platforms, custom enterprise software, and interactive 3D &amp; game ecosystems.
             </p>
           </div>
 
-          <div className="row g-4 justify-content-center">
-            {CORE_SERVICES.map((service) => {
+          <div>
+            {CORE_SERVICES.map((service, idx) => {
               const IconComponent = service.icon;
               return (
-                <div className="col-md-6 col-lg-4" key={service.id}>
-                  <div className="card h-100 p-4 rounded-4 nf-card-hover bg-white">
-                    <div className="nf-service-icon mb-3">
-                      <IconComponent size={26} />
-                    </div>
-                    <h5 className="fw-bold">{service.title}</h5>
-                    <p className="text-muted small mb-4">{service.description}</p>
-                    <div className="mt-auto d-flex flex-wrap gap-1">
-                      {service.tags.map((tag) => (
-                        <span key={tag} className="badge bg-light text-dark border">
-                          {tag}
+                <RevealOnScroll key={service.id} delayMs={idx * 55}>
+                  <div className="nf-editorial-row py-4 px-2 px-sm-3">
+                    <div className="row align-items-center gy-3">
+                      <div className="col-lg-4 d-flex align-items-center gap-3">
+                        <span className="nf-mono nf-vermilion fw-bold small">0{idx + 1}</span>
+                        <span
+                          className="d-inline-flex align-items-center justify-content-center flex-shrink-0 border nf-rule-dark"
+                          style={{ width: '38px', height: '38px', borderRadius: 'var(--nf-radius)' }}
+                        >
+                          <IconComponent size={18} />
                         </span>
-                      ))}
+                        <h5 className="fw-bold mb-0">{service.title}</h5>
+                      </div>
+
+                      <div className="col-lg-5">
+                        <p className="nf-muted-dark small mb-0">{service.description}</p>
+                      </div>
+
+                      <div className="col-lg-3 d-flex flex-wrap gap-1 justify-content-lg-end">
+                        {service.tags.map((tag) => (
+                          <span key={tag} className="nf-tag-dark">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
+                </RevealOnScroll>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* 4. FEATURED PORTFOLIO SECTION */}
-      <section id="portfolio" className="py-5 bg-white">
+      {/* 4. FEATURED PORTFOLIO SECTION — PAPER BAND */}
+      <section id="portfolio" className="py-5 nf-band-paper">
         <div className="container py-4">
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
             <div>
-              <span className="text-primary fw-bold text-uppercase small">Selected Work</span>
-              <h2 className="fw-bold display-6 mt-1 mb-0">Featured Portfolio</h2>
+              <div className="nf-eyebrow nf-muted-light mb-2">
+                <span className="nf-dot" aria-hidden="true" />
+                <DecryptedText text="Selected Work" />
+              </div>
+              <RevealText
+                as="h2"
+                text="Featured Portfolio"
+                className="fw-bold display-6 mt-1 mb-0"
+                style={{ letterSpacing: '-0.02em' }}
+                staggerMs={45}
+              />
             </div>
 
-            <div className="btn-group flex-wrap" role="group" aria-label="Portfolio filters">
+            <div className="d-flex flex-wrap gap-2" role="group" aria-label="Portfolio filters">
               {[
                 { key: 'all', label: 'All' },
                 { key: 'web', label: 'Web & Software' },
@@ -254,7 +304,7 @@ export default function HomePage({
                   key={tab.key}
                   type="button"
                   onClick={() => setPortfolioFilter(tab.key)}
-                  className={`btn btn-outline-primary ${
+                  className={`btn btn-sm px-3 py-1 fw-medium btn-nf-outline-ink ${
                     portfolioFilter === tab.key ? 'active' : ''
                   }`}
                 >
@@ -265,25 +315,59 @@ export default function HomePage({
           </div>
 
           <div className="row g-4">
-            {filteredProjects.map((project) => (
+            {filteredProjects.map((project, idx) => (
               <div className="col-md-6 col-lg-3" key={project.id}>
-                <div className="card h-100 rounded-4 overflow-hidden nf-card-hover bg-white">
-                  <div className="nf-portfolio-img-wrap">
-                    <span className="nf-badge-pill">{project.shortBadge}</span>
-                    <img src={project.image} alt={project.title} />
-                  </div>
-                  <div className="card-body d-flex flex-column p-4">
-                    <h5 className="fw-bold mb-2">{project.title}</h5>
-                    <p className="text-muted small mb-4">{project.shortDesc}</p>
-                    <button
-                      type="button"
-                      onClick={() => onOpenPortfolio(project.id)}
-                      className="btn btn-sm btn-outline-primary fw-semibold mt-auto align-self-start rounded-pill px-3 d-inline-flex align-items-center"
-                    >
-                      View Full Case Study <ArrowRight size={15} className="ms-1" />
-                    </button>
-                  </div>
-                </div>
+                <RevealOnScroll delayMs={idx * 65} className="h-100">
+                  <SpotlightCard
+                    className="card h-100 nf-swiss-card overflow-hidden"
+                    spotlightColor="rgba(10, 10, 10, 0.045)"
+                  >
+                    {project.domain && (
+                      <div className="nf-browser-bar">
+                        <span className="nf-browser-dots" aria-hidden="true">
+                          <span /><span /><span />
+                        </span>
+                        <span className="text-truncate px-2">{project.domain}</span>
+                        <span className="nf-dot" aria-hidden="true" />
+                      </div>
+                    )}
+                    <div className="nf-portfolio-img-wrap">
+                      <span className="nf-badge-pill">{project.shortBadge}</span>
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className={project.domain ? 'nf-screenshot-img' : ''}
+                      />
+                    </div>
+                    <div className="card-body d-flex flex-column p-4">
+                      <div className="nf-mono nf-muted-light small mb-2">
+                        0{idx + 1} // {project.client}
+                      </div>
+                      <h5 className="fw-bold mb-2">{project.title}</h5>
+                      <p className="nf-muted-light small mb-4">{project.shortDesc}</p>
+                      <div className="mt-auto d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={() => onOpenPortfolio(project.id)}
+                          className="btn btn-sm btn-nf-outline-ink fw-semibold px-3 d-inline-flex align-items-center"
+                        >
+                          Case Study <ArrowRight size={14} className="ms-1" />
+                        </button>
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="nf-mono small text-decoration-none d-inline-flex align-items-center gap-1"
+                            style={{ color: 'var(--nf-ink)', fontSize: '0.72rem' }}
+                          >
+                            Live <ArrowUpRight size={13} />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </RevealOnScroll>
               </div>
             ))}
           </div>
@@ -291,182 +375,235 @@ export default function HomePage({
           <div className="text-center mt-5">
             <button
               type="button"
-              onClick={() => onOpenPortfolio('logitrack-erp')}
-              className="btn btn-dark btn-lg px-5 py-3 rounded-pill fw-semibold shadow-sm d-inline-flex align-items-center"
+              onClick={() => onOpenPortfolio('krisaw-india')}
+              className="btn btn-nf-ink btn-lg px-5 py-3 fw-semibold d-inline-flex align-items-center"
             >
-              View All Projects & Specifications <LayoutGrid size={18} className="ms-2" />
+              View All {PORTFOLIO_PROJECTS.length} Projects &amp; Specifications <LayoutGrid size={18} className="ms-2" />
             </button>
           </div>
         </div>
       </section>
 
-      {/* 5. TESTIMONIALS SECTION */}
-      <section id="testimonials" className="py-5 bg-light">
+      {/* 5. TESTIMONIALS SECTION — JET BLACK CONTRAST BAND */}
+      <section id="testimonials" className="py-5 nf-band-ink">
         <div className="container py-4">
-          <div className="text-center mb-5">
-            <span className="text-primary fw-bold text-uppercase small">Client Feedback</span>
-            <h2 className="fw-bold display-6 mt-1">Trusted by Product Leaders</h2>
+          <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-2">
+            <div>
+              <div className="nf-eyebrow nf-muted-dark mb-2">
+                <span className="nf-dot" aria-hidden="true" />
+                <DecryptedText text="Client Feedback" />
+              </div>
+              <RevealText
+                as="h2"
+                text="Trusted by Product Leaders"
+                className="fw-bold display-6 mb-0"
+                style={{ letterSpacing: '-0.02em' }}
+                staggerMs={45}
+              />
+            </div>
+            <span className="nf-mono nf-muted-dark small">VERIFIED PRODUCTION PARTNERS</span>
           </div>
 
           <div className="row g-4">
-            {TESTIMONIALS.map((item) => (
+            {TESTIMONIALS.map((item, idx) => (
               <div className="col-md-4" key={item.name}>
-                <div className="card h-100 p-4 rounded-4 border-0 shadow-sm bg-white">
-                  <div className="text-warning mb-3 d-flex gap-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={16} fill="currentColor" />
-                    ))}
-                  </div>
-                  <p className="text-muted fst-italic mb-4">"{item.quote}"</p>
-                  <div className="mt-auto pt-3 border-top d-flex align-items-center gap-3">
-                    <div
-                      className="rounded-circle bg-primary bg-opacity-10 text-primary fw-bold d-flex align-items-center justify-content-center flex-shrink-0"
-                      style={{ width: '42px', height: '42px' }}
-                    >
-                      {item.initials}
+                <RevealOnScroll delayMs={idx * 70} className="h-100">
+                  <SpotlightCard
+                    className="h-100 p-4 nf-swiss-card-dark d-flex flex-column"
+                    spotlightColor="rgba(255, 59, 0, 0.14)"
+                  >
+                    <div className="d-flex align-items-center justify-content-between mb-3">
+                      <div className="d-flex gap-1 nf-vermilion">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} size={14} fill="currentColor" />
+                        ))}
+                      </div>
+                      <span className="nf-mono nf-muted-dark" style={{ fontSize: '0.72rem' }}>
+                        0{idx + 1}
+                      </span>
                     </div>
-                    <div>
-                      <h6 className="fw-bold mb-0">{item.name}</h6>
-                      <small className="text-muted">{item.role}</small>
+                    <p className="nf-muted-dark mb-4" style={{ fontSize: '0.94rem' }}>
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
+                    <div className="mt-auto pt-3 border-top nf-rule-dark d-flex align-items-center gap-3">
+                      <div
+                        className="nf-mono fw-bold d-flex align-items-center justify-content-center flex-shrink-0"
+                        style={{
+                          width: '40px',
+                          height: '40px',
+                          backgroundColor: 'var(--nf-paper)',
+                          color: 'var(--nf-ink)',
+                          borderRadius: 'var(--nf-radius)',
+                          fontSize: '0.8rem'
+                        }}
+                      >
+                        {item.initials}
+                      </div>
+                      <div>
+                        <h6 className="fw-bold mb-0">{item.name}</h6>
+                        <small className="nf-muted-dark">{item.role}</small>
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  </SpotlightCard>
+                </RevealOnScroll>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. CONTACT US SECTION */}
-      <section id="contact" className="py-5 bg-white">
+      {/* 6. CONTACT US SECTION — PAPER BAND */}
+      <section id="contact" className="py-5 nf-band-paper" style={{ borderBottom: 'none' }}>
         <div className="container py-4">
-          <div className="row g-5 align-items-center">
+          <div className="row g-5 align-items-start">
             <div className="col-lg-5">
-              <span className="text-primary fw-bold text-uppercase small">Start a Project</span>
-              <h2 className="fw-bold display-6 mt-1 mb-3">Let's Discuss Your Specifications</h2>
-              <p className="text-muted mb-4">
+              <div className="nf-eyebrow nf-muted-light mb-2">
+                <span className="nf-dot" aria-hidden="true" />
+                <DecryptedText text="Start a Project" />
+              </div>
+              <RevealText
+                as="h2"
+                text="Let's Discuss Your Specifications"
+                className="fw-bold display-6 mt-1 mb-3"
+                style={{ letterSpacing: '-0.02em' }}
+                staggerMs={40}
+              />
+              <p className="nf-muted-light mb-4">
                 Select the service track you need and share your project scope. Our technical leads respond within 24 hours.
               </p>
 
-              <div className="d-flex align-items-center mb-3">
-                <div className="nf-service-icon me-3 flex-shrink-0">
-                  <Mail size={22} />
+              <div className="border-top nf-rule-light">
+                <div className="py-3 border-bottom nf-rule-light d-flex align-items-center gap-3">
+                  <Mail size={18} className="flex-shrink-0" />
+                  <div>
+                    <small className="nf-mono nf-muted-light d-block text-uppercase" style={{ fontSize: '0.7rem' }}>
+                      Email Us
+                    </small>
+                    <strong>hello@nexusforgestudios.com</strong>
+                  </div>
                 </div>
-                <div>
-                  <small className="text-muted d-block">Email Us</small>
-                  <strong>hello@nexusforgestudios.com</strong>
-                </div>
-              </div>
 
-              <div className="d-flex align-items-center mb-3">
-                <div className="nf-service-icon me-3 flex-shrink-0">
-                  <MapPin size={22} />
+                <div className="py-3 border-bottom nf-rule-light d-flex align-items-center gap-3">
+                  <MapPin size={18} className="flex-shrink-0" />
+                  <div>
+                    <small className="nf-mono nf-muted-light d-block text-uppercase" style={{ fontSize: '0.7rem' }}>
+                      Studio HQ
+                    </small>
+                    <strong>IT City, Sector 67, Mohali, Punjab, India</strong>
+                  </div>
                 </div>
-                <div>
-                  <small className="text-muted d-block">Studio HQ</small>
-                  <strong>IT City, Sector 67, Mohali, Punjab, India</strong>
-                </div>
-              </div>
 
-              <div className="d-flex align-items-center">
-                <div className="nf-service-icon me-3 flex-shrink-0">
-                  <Clock size={22} />
-                </div>
-                <div>
-                  <small className="text-muted d-block">Response SLA</small>
-                  <strong>Under 24 Hours (Mon–Sat)</strong>
+                <div className="py-3 border-bottom nf-rule-light d-flex align-items-center gap-3">
+                  <Clock size={18} className="flex-shrink-0" />
+                  <div>
+                    <small className="nf-mono nf-muted-light d-block text-uppercase" style={{ fontSize: '0.7rem' }}>
+                      Response SLA
+                    </small>
+                    <strong>Under 24 Hours (Mon–Sat)</strong>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div className="col-lg-7">
-              <form
-                onSubmit={handleContactSubmit}
-                className="p-4 p-md-5 rounded-4 bg-light border shadow-sm"
-              >
-                {submitted && (
-                  <div className="alert alert-success rounded-3 mb-4 d-flex align-items-start gap-2" role="alert">
-                    <CheckCircle2 size={20} className="mt-1 flex-shrink-0" />
-                    <div>
-                      <strong>Specification Received!</strong> Thank you—a NexusForge technical lead will review your requirements and contact you within 24 hours.
+              <RevealOnScroll>
+                <form
+                  onSubmit={handleContactSubmit}
+                  className="p-4 p-md-5 nf-swiss-card"
+                >
+                  {submitted && (
+                    <div
+                      className="p-3 mb-4 d-flex align-items-start gap-2 border"
+                      style={{
+                        backgroundColor: 'var(--nf-ink)',
+                        color: 'var(--nf-paper)',
+                        borderColor: 'var(--nf-ink)',
+                        borderRadius: 'var(--nf-radius)'
+                      }}
+                      role="alert"
+                    >
+                      <CheckCircle2 size={20} className="mt-1 flex-shrink-0 nf-vermilion" />
+                      <div>
+                        <strong>Specification Received!</strong> Thank you—a NexusForge technical lead will review your requirements and contact you within 24 hours.
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="row g-3">
+                    <div className="col-md-6">
+                      <label htmlFor="contactName" className="form-label nf-mono text-uppercase fw-semibold" style={{ fontSize: '0.72rem' }}>
+                        Your Name
+                      </label>
+                      <input
+                        id="contactName"
+                        type="text"
+                        className="form-control form-control-lg fs-6 nf-input"
+                        placeholder="Aman Kumar"
+                        value={formState.name}
+                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                        required
+                      />
+                    </div>
+
+                    <div className="col-md-6">
+                      <label htmlFor="contactEmail" className="form-label nf-mono text-uppercase fw-semibold" style={{ fontSize: '0.72rem' }}>
+                        Work Email
+                      </label>
+                      <input
+                        id="contactEmail"
+                        type="email"
+                        className="form-control form-control-lg fs-6 nf-input"
+                        placeholder="name@company.com"
+                        value={formState.email}
+                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                        required
+                      />
+                    </div>
+
+                    <div className="col-12">
+                      <label htmlFor="contactService" className="form-label nf-mono text-uppercase fw-semibold" style={{ fontSize: '0.72rem' }}>
+                        Service Required
+                      </label>
+                      <select
+                        id="contactService"
+                        className="form-select form-select-lg fs-6 nf-input"
+                        value={formState.service}
+                        onChange={(e) => setFormState({ ...formState, service: e.target.value })}
+                      >
+                        <option value="Web Development">Web Development</option>
+                        <option value="Software Development">Software Development</option>
+                        <option value="3D Development">3D Development</option>
+                        <option value="Unity Development">Unity Development</option>
+                        <option value="Game Development">Game Development</option>
+                      </select>
+                    </div>
+
+                    <div className="col-12">
+                      <label htmlFor="contactSpecs" className="form-label nf-mono text-uppercase fw-semibold" style={{ fontSize: '0.72rem' }}>
+                        Project Specifications &amp; Timeline
+                      </label>
+                      <textarea
+                        id="contactSpecs"
+                        className="form-control nf-input"
+                        rows={4}
+                        placeholder="Describe target platforms, technical features, polycount budgets, or timeline..."
+                        value={formState.specs}
+                        onChange={(e) => setFormState({ ...formState, specs: e.target.value })}
+                        required
+                      />
+                    </div>
+
+                    <div className="col-12 pt-2">
+                      <button
+                        type="submit"
+                        className="btn btn-nf-ink btn-lg w-100 fw-semibold d-inline-flex align-items-center justify-content-center"
+                      >
+                        Send Inquiry <Send size={17} className="ms-2" />
+                      </button>
                     </div>
                   </div>
-                )}
-
-                <div className="row g-3">
-                  <div className="col-md-6">
-                    <label htmlFor="contactName" className="form-label fw-semibold small">
-                      Your Name
-                    </label>
-                    <input
-                      id="contactName"
-                      type="text"
-                      className="form-control form-control-lg fs-6"
-                      placeholder="Aman Kumar"
-                      value={formState.name}
-                      onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      required
-                    />
-                  </div>
-
-                  <div className="col-md-6">
-                    <label htmlFor="contactEmail" className="form-label fw-semibold small">
-                      Work Email
-                    </label>
-                    <input
-                      id="contactEmail"
-                      type="email"
-                      className="form-control form-control-lg fs-6"
-                      placeholder="name@company.com"
-                      value={formState.email}
-                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      required
-                    />
-                  </div>
-
-                  <div className="col-12">
-                    <label htmlFor="contactService" className="form-label fw-semibold small">
-                      Service Required
-                    </label>
-                    <select
-                      id="contactService"
-                      className="form-select form-select-lg fs-6"
-                      value={formState.service}
-                      onChange={(e) => setFormState({ ...formState, service: e.target.value })}
-                    >
-                      <option value="Web Development">Web Development</option>
-                      <option value="Software Development">Software Development</option>
-                      <option value="3D Development">3D Development</option>
-                      <option value="Unity Development">Unity Development</option>
-                      <option value="Game Development">Game Development</option>
-                    </select>
-                  </div>
-
-                  <div className="col-12">
-                    <label htmlFor="contactSpecs" className="form-label fw-semibold small">
-                      Project Specifications & Timeline
-                    </label>
-                    <textarea
-                      id="contactSpecs"
-                      className="form-control"
-                      rows={4}
-                      placeholder="Describe target platforms, technical features, polycount budgets, or timeline..."
-                      value={formState.specs}
-                      onChange={(e) => setFormState({ ...formState, specs: e.target.value })}
-                      required
-                    />
-                  </div>
-
-                  <div className="col-12 pt-2">
-                    <button
-                      type="submit"
-                      className="btn btn-primary btn-lg w-100 fw-semibold rounded-3 d-inline-flex align-items-center justify-content-center"
-                    >
-                      Send Inquiry <Send size={18} className="ms-2" />
-                    </button>
-                  </div>
-                </div>
-              </form>
+                </form>
+              </RevealOnScroll>
             </div>
           </div>
         </div>
@@ -474,7 +611,3 @@ export default function HomePage({
     </div>
   );
 }
-
-// ============================================================================
-// 5. VIEW 2: DEDICATED PORTFOLIO & CASE STUDY SPECIFICATION VIEW
-// ============================================================================

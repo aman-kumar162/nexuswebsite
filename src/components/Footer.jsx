@@ -1,56 +1,44 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import {
-  Boxes,
-  Globe,
-  Cpu,
-  Box,
-  Layers,
-  Gamepad2,
-  ArrowRight,
-  ArrowLeft,
-  ArrowUpRight,
-  CheckCircle2,
-  Star,
-  Mail,
-  MapPin,
-  Clock,
-  Send,
-  Search,
-  Sparkles,
-  ShieldCheck,
-  LayoutGrid,
-  Triangle,
-  FileCode2,
-  X,
-  Menu,
-  PackageOpen,
-  ExternalLink
-} from 'lucide-react';
-import { STUDIO_METRICS, CORE_SERVICES, PORTFOLIO_PROJECTS, TESTIMONIALS, LIBRARY_ASSETS } from '../data/studioData';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function Footer({ onNavigateHome, onOpenPortfolio, onOpenLibrary }) {
   return (
-    <footer className="bg-dark text-light pt-5 pb-4 border-top border-secondary border-opacity-25">
+    <footer className="nf-band-ink pt-5 pb-4" style={{ borderBottom: 'none' }}>
       <div className="container">
-        <div className="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+        <div className="row g-4 pb-4 border-bottom nf-rule-dark">
           <div className="col-lg-4">
-            <div className="fw-bold fs-5 mb-3 d-flex align-items-center">
-              <Boxes size={24} className="text-primary me-2" />
-              Nexus<span className="text-primary">Forge</span>
+            <div className="fw-bold mb-3 d-flex align-items-center gap-2">
+              <span
+                className="d-inline-flex align-items-center justify-content-center fw-bold"
+                style={{
+                  width: '26px',
+                  height: '26px',
+                  backgroundColor: 'var(--nf-paper)',
+                  color: 'var(--nf-ink)',
+                  borderRadius: '2px',
+                  fontSize: '0.8rem'
+                }}
+              >
+                N
+              </span>
+              <span style={{ letterSpacing: '-0.02em', fontSize: '1.05rem', color: 'var(--nf-paper)' }}>
+                NEXUSFORGE
+              </span>
+              <span className="nf-dot" aria-hidden="true" />
             </div>
-            <p className="text-secondary small pe-lg-4">
+            <p className="nf-muted-dark small pe-lg-4 mb-0">
               Engineering scalable web applications, custom enterprise software, real-time Unity experiences, and production-grade 3D assets.
             </p>
           </div>
 
           <div className="col-6 col-lg-2">
-            <h6 className="fw-bold mb-3 text-white">Company</h6>
+            <h6 className="nf-mono text-uppercase small mb-3 nf-muted-dark">Studio</h6>
             <ul className="list-unstyled small">
               <li className="mb-2">
                 <button
                   type="button"
                   onClick={() => onNavigateHome('about')}
-                  className="btn btn-link p-0 text-decoration-none text-secondary small"
+                  className="btn btn-link p-0 text-decoration-none nf-muted-dark small"
                 >
                   About Us
                 </button>
@@ -59,7 +47,7 @@ export default function Footer({ onNavigateHome, onOpenPortfolio, onOpenLibrary 
                 <button
                   type="button"
                   onClick={() => onNavigateHome('services')}
-                  className="btn btn-link p-0 text-decoration-none text-secondary small"
+                  className="btn btn-link p-0 text-decoration-none nf-muted-dark small"
                 >
                   Services
                 </button>
@@ -68,7 +56,7 @@ export default function Footer({ onNavigateHome, onOpenPortfolio, onOpenLibrary 
                 <button
                   type="button"
                   onClick={() => onNavigateHome('testimonials')}
-                  className="btn btn-link p-0 text-decoration-none text-secondary small"
+                  className="btn btn-link p-0 text-decoration-none nf-muted-dark small"
                 >
                   Testimonials
                 </button>
@@ -77,7 +65,7 @@ export default function Footer({ onNavigateHome, onOpenPortfolio, onOpenLibrary 
                 <button
                   type="button"
                   onClick={() => onNavigateHome('contact')}
-                  className="btn btn-link p-0 text-decoration-none text-secondary small"
+                  className="btn btn-link p-0 text-decoration-none nf-muted-dark small"
                 >
                   Contact Us
                 </button>
@@ -86,13 +74,13 @@ export default function Footer({ onNavigateHome, onOpenPortfolio, onOpenLibrary 
           </div>
 
           <div className="col-6 col-lg-3">
-            <h6 className="fw-bold mb-3 text-white">Showcases</h6>
+            <h6 className="nf-mono text-uppercase small mb-3 nf-muted-dark">Showcases</h6>
             <ul className="list-unstyled small">
               <li className="mb-2">
                 <button
                   type="button"
-                  onClick={() => onOpenPortfolio('logitrack-erp')}
-                  className="btn btn-link p-0 text-decoration-none text-secondary small"
+                  onClick={() => onOpenPortfolio('krisaw-india')}
+                  className="btn btn-link p-0 text-decoration-none nf-muted-dark small"
                 >
                   Full Portfolio Archive
                 </button>
@@ -101,16 +89,18 @@ export default function Footer({ onNavigateHome, onOpenPortfolio, onOpenLibrary 
                 <button
                   type="button"
                   onClick={onOpenLibrary}
-                  className="btn btn-link p-0 text-decoration-none text-info fw-medium small d-inline-flex align-items-center"
+                  className="btn btn-link p-0 text-decoration-none fw-medium small d-inline-flex align-items-center gap-1"
+                  style={{ color: 'var(--nf-paper)' }}
                 >
-                  3D Asset Library (Separate) <ArrowUpRight size={14} className="ms-1" />
+                  <span className="nf-dot" aria-hidden="true" />
+                  3D Asset Library <ArrowUpRight size={14} />
                 </button>
               </li>
               <li className="mb-2">
                 <button
                   type="button"
                   onClick={() => onOpenPortfolio('vr-factory-sim')}
-                  className="btn btn-link p-0 text-decoration-none text-secondary small"
+                  className="btn btn-link p-0 text-decoration-none nf-muted-dark small"
                 >
                   Unity & Game Demos
                 </button>
@@ -119,18 +109,19 @@ export default function Footer({ onNavigateHome, onOpenPortfolio, onOpenLibrary 
           </div>
 
           <div className="col-lg-3">
-            <h6 className="fw-bold mb-3 text-white">Studio Tracks</h6>
+            <h6 className="nf-mono text-uppercase small mb-3 nf-muted-dark">Tracks</h6>
             <div className="d-flex flex-wrap gap-2">
-              <span className="badge bg-secondary bg-opacity-25 text-light fw-normal">Web & SaaS</span>
-              <span className="badge bg-secondary bg-opacity-25 text-light fw-normal">Enterprise Software</span>
-              <span className="badge bg-secondary bg-opacity-25 text-light fw-normal">3D PBR Pipelines</span>
-              <span className="badge bg-secondary bg-opacity-25 text-light fw-normal">Unity XR & Games</span>
+              <span className="nf-tag-dark">Web & SaaS</span>
+              <span className="nf-tag-dark">Enterprise Software</span>
+              <span className="nf-tag-dark">3D PBR Pipelines</span>
+              <span className="nf-tag-dark">Unity XR & Games</span>
             </div>
           </div>
         </div>
 
-        <div className="text-center text-secondary small pt-3">
-          &copy; {new Date().getFullYear()} NexusForge Studios. All rights reserved.
+        <div className="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 nf-muted-dark small pt-3 nf-mono">
+          <span>&copy; {new Date().getFullYear()} NEXUSFORGE STUDIOS</span>
+          <span>SWISS PAPER & INK EDITION</span>
         </div>
       </div>
     </footer>

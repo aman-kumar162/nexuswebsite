@@ -1,179 +1,621 @@
+:root {
+  --nf-paper: #f6f6f3;
+  --nf-surface: #ffffff;
+  --nf-concrete: #ecece7;
+  --nf-rule: #d4d4ce;
+  --nf-ink: #0a0a0a;
+  --nf-ink-surface: #141414;
+  --nf-ink-rule: #27272a;
+  --nf-muted: #52525b;
+  --nf-muted-dark: #a1a1aa;
+  --nf-vermilion: #ff3b00;
+  --nf-radius: 2px;
+}
 
-  :root {
-    --nf-primary: #4f46e5;
-    --nf-primary-hover: #4338ca;
-    --nf-cyan: #38bdf8;
-    --nf-dark: #0f172a;
-    --nf-darker: #0b1120;
-    --nf-card-dark: #1e293b;
-  }
+html {
+  scroll-behavior: smooth;
+}
 
-  html {
-    scroll-behavior: smooth;
-  }
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--nf-ink);
+  background-color: var(--nf-paper);
+  overflow-x: hidden;
+}
 
-  body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    color: #1e293b;
-    background-color: #ffffff;
-    overflow-x: hidden;
-  }
+/* Typography & Utility Primitives */
+.nf-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
 
-  /* Glassmorphic Sticky Navbar */
-  .nf-navbar {
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    background-color: rgba(15, 23, 42, 0.92);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    transition: all 0.3s ease;
-  }
+.nf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--nf-vermilion);
+  display: inline-block;
+  flex-shrink: 0;
+}
 
-  /* Hero Mesh Gradient */
-  .nf-hero {
-    background: radial-gradient(circle at 82% 18%, rgba(79, 70, 229, 0.32) 0%, transparent 45%),
-                radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.18) 0%, transparent 42%),
-                linear-gradient(135deg, #0b1120 0%, #1e1b4b 100%);
-    color: #ffffff;
-    padding: 132px 0 96px;
-    position: relative;
-  }
+.nf-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
 
-  .nf-metric-card {
-    background: rgba(15, 23, 42, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(8px);
-    transition: transform 0.25s ease, border-color 0.25s ease;
-  }
+.nf-vermilion {
+  color: var(--nf-vermilion);
+}
 
-  .nf-metric-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(56, 189, 248, 0.45);
-  }
+/* Surface Bands */
+.nf-band-paper {
+  background-color: var(--nf-paper);
+  color: var(--nf-ink);
+  border-bottom: 1px solid var(--nf-rule);
+}
 
-  /* Cards & Elevation Transitions */
-  .nf-card-hover {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-    border: 1px solid rgba(15, 23, 42, 0.08);
-  }
+.nf-band-white {
+  background-color: var(--nf-surface);
+  color: var(--nf-ink);
+  border-bottom: 1px solid var(--nf-rule);
+}
 
-  .nf-card-hover:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
-  }
+.nf-band-ink {
+  background-color: var(--nf-ink);
+  color: var(--nf-paper);
+  border-bottom: 1px solid var(--nf-ink-rule);
+}
 
-  .nf-service-icon {
-    width: 54px;
-    height: 54px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 14px;
-    background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(56, 189, 248, 0.14));
-    color: var(--nf-primary);
-  }
+.nf-rule-light {
+  border-color: var(--nf-rule) !important;
+}
 
-  /* Portfolio Card Image Zoom */
-  .nf-portfolio-img-wrap {
-    height: 210px;
-    overflow: hidden;
-    background-color: #0f172a;
-    position: relative;
-  }
+.nf-rule-dark {
+  border-color: var(--nf-ink-rule) !important;
+}
 
-  .nf-portfolio-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.45s ease;
-  }
+.nf-muted-light {
+  color: var(--nf-muted) !important;
+}
 
-  .nf-card-hover:hover .nf-portfolio-img-wrap img {
-    transform: scale(1.06);
-  }
+.nf-muted-dark {
+  color: var(--nf-muted-dark) !important;
+}
 
-  .nf-badge-pill {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    background: rgba(15, 23, 42, 0.88);
-    backdrop-filter: blur(6px);
-    color: #f8fafc;
-    font-weight: 500;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-  }
+/* Translucent Paper Navbar */
+.nf-navbar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(246, 246, 243, 0.92);
+  border-bottom: 1px solid var(--nf-rule);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
 
-  /* Smooth Route / View Entrance Animation */
-  .nf-fade-in {
-    animation: nfFadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
+.nf-nav-link {
+  color: var(--nf-muted) !important;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: color 0.18s ease;
+}
 
-  @keyframes nfFadeSlideUp {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+.nf-nav-link:hover,
+.nf-nav-link.active {
+  color: var(--nf-ink) !important;
+}
 
-  /* 3D Asset Library Dark Surfaces */
-  .nf-library-bg {
-    background-color: var(--nf-darker);
-    color: #f1f5f9;
-    min-height: 100vh;
-  }
+/* Hero & Wireframe Grid */
+.nf-hero {
+  background-color: var(--nf-paper);
+  color: var(--nf-ink);
+  padding: 124px 0 72px;
+  border-bottom: 1px solid var(--nf-rule);
+  position: relative;
+  overflow: hidden;
+}
 
-  .nf-asset-card {
-    background-color: var(--nf-card-dark);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  }
+.nf-wireframe-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 10, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
 
-  .nf-asset-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--nf-cyan);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
-  }
+.nf-wireframe-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(246, 246, 243, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 246, 243, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
 
-  .nf-spec-pill {
-    font-size: 0.72rem;
-    background: rgba(11, 17, 32, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 4px 9px;
-    border-radius: 6px;
-    color: #cbd5e1;
-  }
+.nf-metric-panel {
+  background-color: var(--nf-surface);
+  border: 1px solid var(--nf-rule);
+  border-radius: var(--nf-radius);
+}
 
-  /* Custom Modal Backdrop */
-  .nf-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.78);
-    backdrop-filter: blur(5px);
-    z-index: 1055;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    animation: nfFadeInBackdrop 0.2s ease forwards;
-  }
+.nf-metric-cell {
+  border-right: 1px solid var(--nf-rule);
+  transition: background-color 0.2s ease;
+}
 
-  @keyframes nfFadeInBackdrop {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
+.nf-metric-cell:last-child {
+  border-right: none;
+}
 
-  .btn-primary {
-    background-color: var(--nf-primary);
-    border-color: var(--nf-primary);
-  }
+.nf-metric-cell:hover {
+  background-color: var(--nf-concrete);
+}
 
-  .btn-primary:hover {
-    background-color: var(--nf-primary-hover);
-    border-color: var(--nf-primary-hover);
+@media (max-width: 767.98px) {
+  .nf-metric-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--nf-rule);
   }
+  .nf-metric-cell:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Swiss Editorial Rows (Dark Ink Band) */
+.nf-editorial-row {
+  border-bottom: 1px solid var(--nf-ink-rule);
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.nf-editorial-row:first-child {
+  border-top: 1px solid var(--nf-ink-rule);
+}
+
+.nf-editorial-row:hover {
+  background-color: var(--nf-ink-surface);
+}
+
+.nf-tag-dark {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--nf-paper);
+  border: 1px solid var(--nf-ink-rule);
+  padding: 3px 9px;
+  border-radius: var(--nf-radius);
+  background: transparent;
+}
+
+.nf-tag-light {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--nf-ink);
+  border: 1px solid var(--nf-rule);
+  padding: 3px 9px;
+  border-radius: var(--nf-radius);
+  background: var(--nf-paper);
+}
+
+/* Swiss Sharp Cards */
+.nf-swiss-card {
+  background-color: var(--nf-surface);
+  border: 1px solid var(--nf-rule);
+  border-radius: var(--nf-radius);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.nf-swiss-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--nf-ink);
+}
+
+.nf-swiss-card-dark {
+  background-color: var(--nf-ink-surface);
+  border: 1px solid var(--nf-ink-rule);
+  border-radius: var(--nf-radius);
+  color: var(--nf-paper);
+}
+
+/* Portfolio Image Wrapper & Swiss Browser Chrome */
+.nf-browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--nf-rule);
+  background-color: var(--nf-paper);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.66rem;
+  color: var(--nf-muted);
+}
+
+.nf-browser-bar-dark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--nf-ink-rule);
+  background-color: var(--nf-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  color: var(--nf-muted-dark);
+}
+
+.nf-browser-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nf-browser-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--nf-rule);
+  display: inline-block;
+}
+
+.nf-browser-bar-dark .nf-browser-dots span {
+  background-color: var(--nf-ink-rule);
+}
+
+.nf-portfolio-img-wrap {
+  height: 205px;
+  overflow: hidden;
+  background-color: var(--nf-ink);
+  border-bottom: 1px solid var(--nf-rule);
+  position: relative;
+}
+
+.nf-portfolio-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.45s ease, filter 0.35s ease;
+}
+
+.nf-portfolio-img-wrap img.nf-screenshot-img {
+  filter: grayscale(28%) contrast(1.03);
+}
+
+.nf-swiss-card:hover .nf-portfolio-img-wrap img {
+  transform: scale(1.04);
+}
+
+.nf-swiss-card:hover .nf-portfolio-img-wrap img.nf-screenshot-img {
+  filter: grayscale(0%) contrast(1);
+}
+
+.nf-badge-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--nf-ink);
+  color: var(--nf-paper);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--nf-radius);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--nf-ink-rule);
+}
+
+/* Swiss Buttons (Pill CTAs + Crisp Outline Controls) */
+.btn-nf-ink {
+  background-color: var(--nf-ink);
+  color: var(--nf-surface);
+  border: 1px solid var(--nf-ink);
+  border-radius: 999px;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-nf-ink:hover {
+  background-color: #262626;
+  border-color: #262626;
+  color: var(--nf-surface);
+}
+
+.btn-nf-paper {
+  background-color: var(--nf-paper);
+  color: var(--nf-ink);
+  border: 1px solid var(--nf-paper);
+  border-radius: 999px;
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.btn-nf-paper:hover {
+  background-color: #ffffff;
+  color: var(--nf-ink);
+}
+
+.btn-nf-outline-ink {
+  background-color: transparent;
+  color: var(--nf-ink);
+  border: 1px solid var(--nf-rule);
+  border-radius: 999px;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-nf-outline-ink:hover,
+.btn-nf-outline-ink.active {
+  background-color: var(--nf-ink);
+  border-color: var(--nf-ink);
+  color: var(--nf-surface);
+}
+
+.btn-nf-outline-paper {
+  background-color: transparent;
+  color: var(--nf-paper);
+  border: 1px solid var(--nf-ink-rule);
+  border-radius: 999px;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-nf-outline-paper:hover,
+.btn-nf-outline-paper.active {
+  background-color: var(--nf-paper);
+  border-color: var(--nf-paper);
+  color: var(--nf-ink);
+}
+
+/* Form Controls */
+.nf-input {
+  background-color: var(--nf-paper) !important;
+  border: 1px solid var(--nf-rule) !important;
+  border-radius: var(--nf-radius) !important;
+  color: var(--nf-ink) !important;
+}
+
+.nf-input:focus {
+  border-color: var(--nf-ink) !important;
+  box-shadow: 0 0 0 2px rgba(10, 10, 10, 0.08) !important;
+}
+
+.nf-input-dark {
+  background-color: var(--nf-ink-surface) !important;
+  border: 1px solid var(--nf-ink-rule) !important;
+  border-radius: var(--nf-radius) !important;
+  color: var(--nf-paper) !important;
+}
+
+.nf-input-dark::placeholder {
+  color: var(--nf-muted-dark) !important;
+}
+
+.nf-input-dark:focus {
+  border-color: var(--nf-paper) !important;
+  box-shadow: none !important;
+}
+
+/* Entrance Animation */
+.nf-fade-in {
+  animation: nfFadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes nfFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal Backdrop */
+.nf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 1055;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: nfFadeInBackdrop 0.2s ease forwards;
+}
+
+@keyframes nfFadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============================================================================
+   SWISS MOTION & MICRO-INTERACTIONS (Zero-Dependency)
+   ============================================================================ */
+
+/* Hero / Header Interactive Squares Canvas */
+.nf-squares-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nf-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Staggered Word-by-Word Editorial Text Reveal */
+.nf-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.nf-word-inner {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(110%);
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--nf-delay, 0ms),
+    opacity 0.45s ease var(--nf-delay, 0ms);
+}
+
+.nf-word-mask.is-visible .nf-word-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Section / Card Scroll Reveal */
+.nf-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--nf-reveal-delay, 0ms),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--nf-reveal-delay, 0ms);
+}
+
+.nf-reveal.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mouse-Tracking Spotlight Card */
+.nf-spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.nf-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spotlight-color, rgba(255, 59, 0, 0.14)),
+    transparent 65%
+  );
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+
+.nf-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.nf-spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Smooth Studio Stack Marquee */
+.nf-marquee-band {
+  border-top: 1px solid var(--nf-ink-rule);
+  border-bottom: 1px solid var(--nf-ink-rule);
+}
+
+.nf-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.25rem;
+  animation: nfMarquee 28s linear infinite;
+}
+
+.nf-marquee-band:hover .nf-marquee-track {
+  animation-play-state: paused;
+}
+
+.nf-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  color: var(--nf-muted-dark);
+  white-space: nowrap;
+}
+
+@keyframes nfMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Subtle Arrow Nudge on Hover */
+.btn-nf-ink svg,
+.btn-nf-paper svg,
+.btn-nf-outline-ink svg,
+.btn-nf-outline-paper svg {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-nf-ink:hover svg,
+.btn-nf-paper:hover svg,
+.btn-nf-outline-ink:hover svg,
+.btn-nf-outline-paper:hover svg {
+  transform: translate(2px, -1px);
+}
+
+/* Subtle Pulse on 3D Pipeline Wireframe */
+.nf-wireframe-pulse {
+  animation: nfWirePulse 3.6s ease-in-out infinite;
+}
+
+@keyframes nfWirePulse {
+  0%, 100% { opacity: 0.82; }
+  50% { opacity: 1; }
+}
+
+/* Kinetic Rotating Hero Phrase */
+.nf-rotating-wrap {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--nf-ink);
+  color: var(--nf-paper);
+  padding: 2px 14px 4px;
+  border-radius: var(--nf-radius);
+  overflow: hidden;
+  cursor: pointer;
+  vertical-align: baseline;
+  margin-top: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.nf-rotating-wrap:hover {
+  background-color: #1f1f22;
+}
+
+.nf-rotating-word {
+  display: inline-flex;
+  align-items: center;
+  animation: nfRotateSlideIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes nfRotateSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(65%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .nf-word-inner,
+  .nf-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .nf-marquee-track,
+  .nf-wireframe-pulse,
+  .nf-rotating-word {
+    animation: none !important;
+  }
+}
+

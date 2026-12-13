@@ -1,10 +1,10 @@
 import { Globe, Cpu, Box, Layers, Gamepad2 } from 'lucide-react';
 
 export const STUDIO_METRICS = [
-  { value: '50+', label: 'Software & Web Apps', colorClass: 'text-info' },
-  { value: '120+', label: '3D & Unity Assets', colorClass: 'text-primary' },
-  { value: '99.9%', label: 'System Uptime', colorClass: 'text-success' },
-  { value: '15+', label: 'Published Games', colorClass: 'text-warning' }
+  { value: '50+', label: 'Software & Web Apps' },
+  { value: '120+', label: '3D & Unity Assets' },
+  { value: '99.9%', label: 'System Uptime' },
+  { value: '15+', label: 'Published Games' }
 ];
 
 export const CORE_SERVICES = [
@@ -52,23 +52,49 @@ export const CORE_SERVICES = [
 
 export const PORTFOLIO_PROJECTS = [
   {
-    id: 'logitrack-erp',
+    id: 'krisaw-india',
     category: 'web',
-    shortBadge: 'Software / Web',
-    fullBadge: 'Software & Web Development',
-    title: 'LogiTrack Enterprise ERP',
-    client: 'TransCore Logistics',
-    timeline: '14 Weeks',
-    image: 'https://placehold.co/800x500/1e293b/38bdf8?text=LogiTrack+Cloud+ERP+Dashboard',
-    shortDesc: 'Multi-warehouse inventory, automated billing, and live fleet telemetry web platform.',
+    shortBadge: 'Industrial Web',
+    fullBadge: 'B2B Industrial Web Platform',
+    title: 'KRISAW — Post-Harvest Machinery Portal',
+    client: 'Kreative Industries',
+    timeline: '8 Weeks',
+    domain: 'krisawindia.com',
+    liveUrl: 'https://www.krisawindia.com/',
+    image: '/images/portfolio/krisaw-india.png',
+    featured: true,
+    shortDesc: 'Global B2B agricultural machinery catalog, turnkey solutions hub, and multi-language export inquiry portal.',
     summary:
-      'End-to-end warehouse management, automated invoicing, and real-time GPS fleet telemetry portal built for 120+ concurrent dispatchers.',
-    recommendedService: 'Software Development',
+      'Built for an ISO 9001:2015 & CE certified agri-machinery manufacturer serving 20+ countries, showcasing modular seed cleaners, gravity separators, storage silos, and turnkey plant solutions.',
+    recommendedService: 'Web Development',
     specs: [
-      { label: 'Frontend Stack', value: 'React, Bootstrap 5, WebSockets' },
-      { label: 'Backend & Database', value: 'Node.js, PostgreSQL, Redis' },
-      { label: 'Target Deployment', value: 'Docker + AWS ECS (99.98% SLA)' },
-      { label: 'Performance Metrics', value: '15,000+ telemetry events/min (<45ms)' }
+      { label: 'Catalog Architecture', value: '5 Solution Hubs & Equipment Carousels' },
+      { label: 'Localization & Reach', value: 'Multi-Language Support (20+ Countries)' },
+      { label: 'Conversion Flows', value: 'Unit-Level Inquiry & After-Sales Support' },
+      { label: 'Brand Credibility', value: 'ISO 9001:2015, CE & GMP Showcase' }
+    ]
+  },
+  {
+    id: 'dashing-loots',
+    category: 'web',
+    shortBadge: 'Deals / Cashback',
+    fullBadge: 'Web Platform & Affiliate Engine',
+    title: 'DashingLoots — Deals & Cashback Hub',
+    client: 'DashingLoots India',
+    timeline: '10 Weeks',
+    domain: 'dashingloots.com',
+    liveUrl: 'https://dashingloots.com/',
+    image: '/images/portfolio/dashing-loots.png',
+    featured: true,
+    shortDesc: 'Real-time loot deal aggregator with Cashbackify order tracking, Kamai Link generator, and price comparison.',
+    summary:
+      'High-frequency deal discovery and UPI cashback platform aggregating curated price drops across Amazon, Flipkart, Myntra, Croma, and Ajio with live filtering and deal comparison.',
+    recommendedService: 'Web Development',
+    specs: [
+      { label: 'Core Modules', value: 'Hot / Live / Loot Feeds & Store Filters' },
+      { label: 'Cashback Engine', value: 'Cashbackify Tracker & Kamai Link Builder' },
+      { label: 'UX Features', value: 'Dark/Light Toggle, Compare & Coupon Overlay' },
+      { label: 'Engagement Scale', value: '180+ Active Deals & Telegram Alerts' }
     ]
   },
   {
@@ -79,7 +105,8 @@ export const PORTFOLIO_PROJECTS = [
     title: 'Industrial VR Safety Simulator',
     client: 'HeavyMech Industries',
     timeline: '10 Weeks',
-    image: 'https://placehold.co/800x500/1e1b4b/a78bfa?text=Unity+HDRP+VR+Factory+Simulator',
+    image: 'https://placehold.co/800x500/141414/ecece7?text=Unity+HDRP+VR+Factory+Simulator',
+    featured: true,
     shortDesc: 'Interactive Unity HDRP training environment with physics-based machinery assembly.',
     summary:
       'Interactive digital twin and hazardous equipment training simulator featuring realistic physics assembly, spatial audio cues, and automated trainee scoring.',
@@ -99,7 +126,8 @@ export const PORTFOLIO_PROJECTS = [
     title: 'Apex Drift: Tactical Racer',
     client: 'NexusForge Original IP',
     timeline: '6 Months',
-    image: 'https://placehold.co/800x500/064e3b/34d399?text=Apex+Drift+3D+Multiplayer+Game',
+    image: 'https://placehold.co/800x500/0a0a0a/ff3b00?text=Apex+Drift+3D+Multiplayer+Game',
+    featured: true,
     shortDesc: 'Cross-platform multiplayer arcade racer built in Unity with custom shader pipelines.',
     summary:
       'Fast-paced multiplayer arcade racing title featuring custom arcade-sim vehicle physics, modular track builders, and cross-platform matchmaking.',
@@ -112,6 +140,52 @@ export const PORTFOLIO_PROJECTS = [
     ]
   },
   {
+    id: 'palace-junga',
+    category: 'web',
+    shortBadge: 'Hospitality Web',
+    fullBadge: 'Hospitality & Direct Booking Web App',
+    title: 'The Palace Homestay Junga',
+    client: 'The Palace Junga, Shimla',
+    timeline: '6 Weeks',
+    domain: 'palacejungashimla.com',
+    liveUrl: 'https://www.palacejungashimla.com/',
+    image: '/images/portfolio/palace-junga.png',
+    featured: false,
+    shortDesc: 'Heritage stay booking showcase with seasonal offer codes, curated gallery, and direct guest inquiry.',
+    summary:
+      'Luxury heritage property website located 22 km from Shimla featuring full-bleed rotating photography, room categories, promo-code offers, UPI payment details, and direct WhatsApp booking.',
+    recommendedService: 'Web Development',
+    specs: [
+      { label: 'Showcase Flows', value: 'Rooms, Heritage, Dining & Event Bundles' },
+      { label: 'Promotions', value: 'Offer Code Cards (ROYALCOUPLE, SHOOT2026)' },
+      { label: 'Direct Conversion', value: 'Book-Direct CTA, Click-to-Call & WhatsApp' },
+      { label: 'Management', value: 'Dedicated Admin Dashboard & Gallery CMS' }
+    ]
+  },
+  {
+    id: 'marvel-adventures',
+    category: 'web',
+    shortBadge: 'Travel & Camps',
+    fullBadge: 'Experiential Travel & Camp Portal',
+    title: 'Marvel Adventures — Camps & Tours',
+    client: 'Marvel Adventures',
+    timeline: '6 Weeks',
+    domain: 'marveladventures.in',
+    liveUrl: 'https://www.marveladventures.in/',
+    image: '/images/portfolio/marvel-adventures.png',
+    featured: false,
+    shortDesc: 'Outdoor education and camp booking platform built for schools, families, and corporate teams.',
+    summary:
+      'Multi-program experiential travel website serving 30,000+ students and 50+ partner institutions with structured adventure camps, day excursions, safety info, and custom itinerary planning.',
+    recommendedService: 'Web Development',
+    specs: [
+      { label: 'Program Catalog', value: '11 Service Tracks & Flagship Camp Page' },
+      { label: 'UI Controls', value: 'Light/Dark Theme Switcher & Sticky Pill Nav' },
+      { label: 'Trust Signals', value: 'Partner Institutions Showcase & Safety Info' },
+      { label: 'Lead Capture', value: 'Custom Experience Planner & WhatsApp Sync' }
+    ]
+  },
+  {
     id: 'archviz-configurator',
     category: '3d',
     shortBadge: '3D / WebGL',
@@ -119,7 +193,8 @@ export const PORTFOLIO_PROJECTS = [
     title: '3D Modular Interior Configurator',
     client: 'Lumina Living',
     timeline: '6 Weeks',
-    image: 'https://placehold.co/800x500/312e81/93c5fd?text=WebGL+3D+Product+Configurator',
+    image: 'https://placehold.co/800x500/ecece7/0a0a0a?text=WebGL+3D+Product+Configurator',
+    featured: false,
     shortDesc: 'Browser-based real-time 3D furniture and lighting configurator with instant material swapping.',
     summary:
       'Browser-based real-time 3D furniture and lighting configurator with instant material swapping, dynamic baked shadows, and direct cart checkout.',
@@ -166,7 +241,7 @@ export const LIBRARY_ASSETS = [
     textures: '4K PBR (Albedo, Normal, ORM)',
     formats: '.FBX, .BLEND, .UNITYPACKAGE',
     rigged: 'Humanoid Skeleton + IK Controls',
-    img: 'https://placehold.co/600x400/0f172a/38bdf8?text=3D+Rigged+Recon+Mech'
+    img: 'https://placehold.co/600x400/0a0a0a/f6f6f3?text=3D+Rigged+Recon+Mech'
   },
   {
     id: 'modular-warehouse',
@@ -176,7 +251,7 @@ export const LIBRARY_ASSETS = [
     textures: '4K PBR Trim Sheets + Decals',
     formats: '.FBX, .GLB, .UNITYPACKAGE',
     rigged: '45 Grid-Snapping Modular Pieces',
-    img: 'https://placehold.co/600x400/1e1b4b/818cf8?text=Modular+Factory+Environment'
+    img: 'https://placehold.co/600x400/141414/ecece7?text=Modular+Factory+Environment'
   },
   {
     id: 'cnc-machine',
@@ -186,7 +261,7 @@ export const LIBRARY_ASSETS = [
     textures: '4K PBR + Emissive UI Screen',
     formats: '.FBX, .GLB, .BLEND',
     rigged: 'Animated Sliding Door & Spindle',
-    img: 'https://placehold.co/600x400/064e3b/34d399?text=CNC+Industrial+Twin+Asset'
+    img: 'https://placehold.co/600x400/0a0a0a/ff3b00?text=CNC+Industrial+Twin+Asset'
   },
   {
     id: 'interceptor-car',
@@ -196,7 +271,7 @@ export const LIBRARY_ASSETS = [
     textures: '4K PBR Exterior & Cockpit',
     formats: '.FBX, .UNITYPACKAGE, .GLB',
     rigged: 'Separated Wheels, Calipers & Steering',
-    img: 'https://placehold.co/600x400/3f1d38/f472b6?text=3D+Drift+Vehicle+LODs'
+    img: 'https://placehold.co/600x400/ecece7/0a0a0a?text=3D+Drift+Vehicle+LODs'
   },
   {
     id: 'scifi-corridor',
@@ -206,7 +281,7 @@ export const LIBRARY_ASSETS = [
     textures: '4K PBR (Metallic/Roughness)',
     formats: '.FBX, .BLEND, .GLB',
     rigged: 'Animated Airlock Doors',
-    img: 'https://placehold.co/600x400/1e293b/22d3ee?text=Sci-Fi+Orbital+Corridor'
+    img: 'https://placehold.co/600x400/1c1c1c/f6f6f3?text=Sci-Fi+Orbital+Corridor'
   },
   {
     id: 'drone-unit',
@@ -216,7 +291,6 @@ export const LIBRARY_ASSETS = [
     textures: '4K PBR + Lens Shader',
     formats: '.FBX, .GLB, .UNITYPACKAGE',
     rigged: 'Animated Rotors & Gimbal Camera',
-    img: 'https://placehold.co/600x400/172554/60a5fa?text=Autonomous+Survey+Drone'
+    img: 'https://placehold.co/600x400/27272a/ffffff?text=Autonomous+Survey+Drone'
   }
 ];
-

@@ -1,32 +1,11 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import {
-  Boxes,
-  Globe,
-  Cpu,
-  Box,
-  Layers,
-  Gamepad2,
-  ArrowRight,
-  ArrowLeft,
-  ArrowUpRight,
-  CheckCircle2,
-  Star,
-  Mail,
-  MapPin,
-  Clock,
-  Send,
-  Search,
-  Sparkles,
-  ShieldCheck,
-  LayoutGrid,
-  Triangle,
-  FileCode2,
-  X,
-  Menu,
-  PackageOpen,
-  ExternalLink
-} from 'lucide-react';
-import { STUDIO_METRICS, CORE_SERVICES, PORTFOLIO_PROJECTS, TESTIMONIALS, LIBRARY_ASSETS } from '../data/studioData';
+import React, { useState, useMemo } from 'react';
+import { ArrowRight, ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { PORTFOLIO_PROJECTS } from '../data/studioData';
+import SquaresGrid from '../components/motion/SquaresGrid';
+import DecryptedText from '../components/motion/DecryptedText';
+import RevealText from '../components/motion/RevealText';
+import SpotlightCard from '../components/motion/SpotlightCard';
+import RevealOnScroll from '../components/motion/RevealOnScroll';
 
 export default function PortfolioPage({ selectedProjectId, onSelectProject, onNavigateHome }) {
   const [archiveFilter, setArchiveFilter] = useState('all');
@@ -43,15 +22,20 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
   }, [archiveFilter]);
 
   return (
-    <div className="nf-fade-in bg-light min-vh-100 pt-5">
-      {/* Top Dynamic Case Study Spotlight */}
-      <section className="py-5 bg-dark text-white border-bottom border-secondary border-opacity-25 mt-3">
-        <div className="container py-2">
+    <div className="nf-fade-in min-vh-100 pt-5">
+      {/* Top Dynamic Case Study Spotlight — Jet Black Band */}
+      <section className="py-5 nf-band-ink mt-3 position-relative overflow-hidden">
+        <SquaresGrid
+          borderColor="rgba(246, 246, 243, 0.05)"
+          hoverFillColor="rgba(246, 246, 243, 0.045)"
+          accentFillColor="rgba(255, 59, 0, 0.14)"
+        />
+        <div className="container py-2 nf-hero-content">
           <div className="mb-4">
             <button
               type="button"
               onClick={() => onNavigateHome('portfolio')}
-              className="btn btn-outline-light btn-sm rounded-pill px-3 d-inline-flex align-items-center"
+              className="btn btn-nf-outline-paper btn-sm px-3 d-inline-flex align-items-center"
             >
               <ArrowLeft size={15} className="me-1" /> Back to Home
             </button>
@@ -60,69 +44,109 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
           <div className="row align-items-center g-4">
             <div className="col-lg-6">
               <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
-                <span className="badge bg-primary px-3 py-2 rounded-pill">
-                  {spotlightProject.fullBadge}
+                <span className="nf-tag-dark d-inline-flex align-items-center gap-2">
+                  <span className="nf-dot" aria-hidden="true" />
+                  <DecryptedText text={spotlightProject.fullBadge} />
                 </span>
-                <span className="badge bg-secondary bg-opacity-25 text-light px-3 py-2 rounded-pill">
-                  Client: {spotlightProject.client}
+                <span className="nf-tag-dark nf-muted-dark">
+                  CLIENT: {spotlightProject.client}
                 </span>
-                <span className="badge bg-secondary bg-opacity-25 text-light px-3 py-2 rounded-pill">
-                  Timeline: {spotlightProject.timeline}
+                <span className="nf-tag-dark nf-muted-dark">
+                  TIMELINE: {spotlightProject.timeline}
                 </span>
               </div>
 
-              <h1 className="fw-bold display-6 mb-3">{spotlightProject.title}</h1>
-              <p className="text-light text-opacity-75 mb-4">{spotlightProject.summary}</p>
+              <RevealText
+                key={spotlightProject.id}
+                as="h1"
+                text={spotlightProject.title}
+                className="fw-bold display-6 mb-3"
+                style={{ letterSpacing: '-0.02em' }}
+                staggerMs={38}
+              />
+              <p className="nf-muted-dark mb-4">{spotlightProject.summary}</p>
 
-              {/* 4 Technical Specification Cards */}
+              {/* 4 Technical Specification Cells */}
               <div className="row g-2 mb-4">
                 {spotlightProject.specs.map((spec) => (
                   <div className="col-sm-6" key={spec.label}>
-                    <div className="p-3 rounded-3 bg-white bg-opacity-10 border border-light border-opacity-10 h-100">
-                      <small className="text-info d-block fw-medium mb-1">{spec.label}</small>
-                      <strong className="small text-white">{spec.value}</strong>
-                    </div>
+                    <SpotlightCard
+                      className="p-3 nf-swiss-card-dark h-100"
+                      spotlightColor="rgba(255, 59, 0, 0.14)"
+                    >
+                      <small className="nf-mono nf-vermilion d-block text-uppercase mb-1" style={{ fontSize: '0.7rem' }}>
+                        {spec.label}
+                      </small>
+                      <strong className="small">{spec.value}</strong>
+                    </SpotlightCard>
                   </div>
                 ))}
               </div>
 
-              <button
-                type="button"
-                onClick={() =>
-                  onNavigateHome('contact', {
-                    service: spotlightProject.recommendedService,
-                    specs: `Interested in a build similar to "${spotlightProject.title}" (${spotlightProject.fullBadge}).`
-                  })
-                }
-                className="btn btn-primary btn-lg px-4 fw-semibold rounded-3 d-inline-flex align-items-center"
-              >
-                Request Similar Build <ArrowRight size={18} className="ms-2" />
-              </button>
+              <div className="d-flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onNavigateHome('contact', {
+                      service: spotlightProject.recommendedService,
+                      specs: `Interested in a build similar to "${spotlightProject.title}" (${spotlightProject.fullBadge}).`
+                    })
+                  }
+                  className="btn btn-nf-paper btn-lg px-4 fw-semibold d-inline-flex align-items-center"
+                >
+                  Request Similar Build <ArrowRight size={18} className="ms-2" />
+                </button>
+                {spotlightProject.liveUrl && (
+                  <a
+                    href={spotlightProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-nf-outline-paper btn-lg px-4 fw-semibold d-inline-flex align-items-center gap-2"
+                  >
+                    Visit Live Site <ArrowUpRight size={18} />
+                  </a>
+                )}
+              </div>
             </div>
 
             <div className="col-lg-6">
-              <img
-                src={spotlightProject.image}
-                alt={spotlightProject.title}
-                className="img-fluid rounded-4 shadow-lg border border-secondary border-opacity-25 w-100"
-              />
+              <div className="nf-swiss-card-dark overflow-hidden">
+                {spotlightProject.domain && (
+                  <div className="nf-browser-bar-dark">
+                    <span className="nf-browser-dots" aria-hidden="true">
+                      <span /><span /><span />
+                    </span>
+                    <span className="text-truncate px-2">{spotlightProject.domain}</span>
+                    <span className="nf-dot" aria-hidden="true" />
+                  </div>
+                )}
+                <img
+                  src={spotlightProject.image}
+                  alt={spotlightProject.title}
+                  className="img-fluid w-100 d-block"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Complete Filterable Project Directory */}
-      <section className="py-5">
-        <div className="container">
+      {/* Complete Filterable Project Directory — Paper Band */}
+      <section className="py-5 nf-band-paper" style={{ borderBottom: 'none' }}>
+        <div className="container py-2">
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
             <div>
+              <div className="nf-eyebrow nf-muted-light mb-1">
+                <span className="nf-dot" aria-hidden="true" />
+                <DecryptedText text="Archive Index" />
+              </div>
               <h3 className="fw-bold mb-1">Complete Project Directory</h3>
-              <p className="text-muted small mb-0">
+              <p className="nf-muted-light small mb-0">
                 Select any project below to load its full technical architecture and metrics into the spotlight above.
               </p>
             </div>
 
-            <div className="btn-group flex-wrap" role="group">
+            <div className="d-flex flex-wrap gap-2" role="group">
               {[
                 { key: 'all', label: 'All' },
                 { key: 'web', label: 'Web & Software' },
@@ -133,7 +157,7 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
                   key={tab.key}
                   type="button"
                   onClick={() => setArchiveFilter(tab.key)}
-                  className={`btn btn-outline-dark btn-sm ${
+                  className={`btn btn-sm px-3 btn-nf-outline-ink ${
                     archiveFilter === tab.key ? 'active' : ''
                   }`}
                 >
@@ -144,41 +168,71 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
           </div>
 
           <div className="row g-4">
-            {directoryProjects.map((project) => {
+            {directoryProjects.map((project, idx) => {
               const isSelected = project.id === spotlightProject.id;
               return (
                 <div className="col-md-6 col-lg-3" key={project.id}>
-                  <div
-                    className={`card h-100 rounded-4 overflow-hidden nf-card-hover bg-white shadow-sm ${
-                      isSelected ? 'border-primary border-2' : 'border-0'
-                    }`}
-                  >
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="card-img-top"
-                      style={{ height: '185px', objectFit: 'cover' }}
-                    />
-                    <div className="card-body d-flex flex-column p-4">
-                      <span className="badge bg-primary bg-opacity-10 text-primary align-self-start mb-2">
-                        {project.shortBadge}
-                      </span>
-                      <h5 className="fw-bold">{project.title}</h5>
-                      <p className="text-muted small mb-4">{project.shortDesc}</p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onSelectProject(project.id);
-                          window.scrollTo({ top: 0, behavior: 'smooth' });
-                        }}
-                        className={`btn btn-sm mt-auto align-self-start rounded-pill px-3 ${
-                          isSelected ? 'btn-primary' : 'btn-dark'
-                        }`}
-                      >
-                        {isSelected ? 'Currently Inspecting' : 'Inspect Specifications'}
-                      </button>
-                    </div>
-                  </div>
+                  <RevealOnScroll delayMs={idx * 55} className="h-100">
+                    <SpotlightCard
+                      className="card h-100 nf-swiss-card overflow-hidden"
+                      spotlightColor="rgba(10, 10, 10, 0.045)"
+                      style={
+                        isSelected
+                          ? { borderColor: 'var(--nf-ink)', boxShadow: '0 0 0 1px var(--nf-ink)' }
+                          : undefined
+                      }
+                    >
+                      {project.domain && (
+                        <div className="nf-browser-bar">
+                          <span className="nf-browser-dots" aria-hidden="true">
+                            <span /><span /><span />
+                          </span>
+                          <span className="text-truncate px-2">{project.domain}</span>
+                          <span className="nf-dot" aria-hidden="true" />
+                        </div>
+                      )}
+                      <div className="nf-portfolio-img-wrap" style={{ height: '185px' }}>
+                        <span className="nf-badge-pill">{project.shortBadge}</span>
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className={project.domain ? 'nf-screenshot-img' : ''}
+                        />
+                      </div>
+                      <div className="card-body d-flex flex-column p-4">
+                        <div className="nf-mono nf-muted-light small mb-1">
+                          0{idx + 1} // {project.timeline}
+                        </div>
+                        <h5 className="fw-bold">{project.title}</h5>
+                        <p className="nf-muted-light small mb-4">{project.shortDesc}</p>
+                        <div className="mt-auto d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onSelectProject(project.id);
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            className={`btn btn-sm px-3 ${
+                              isSelected ? 'btn-nf-ink' : 'btn-nf-outline-ink'
+                            }`}
+                          >
+                            {isSelected ? 'Inspecting' : 'Inspect Specs'}
+                          </button>
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="nf-mono small text-decoration-none d-inline-flex align-items-center gap-1"
+                              style={{ color: 'var(--nf-ink)', fontSize: '0.72rem' }}
+                            >
+                              Live <ArrowUpRight size={13} />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </SpotlightCard>
+                  </RevealOnScroll>
                 </div>
               );
             })}
@@ -188,7 +242,3 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
     </div>
   );
 }
-
-// ============================================================================
-// 6. VIEW 3: SEPARATE DARK-THEMED 3D ASSET LIBRARY VIEW
-// ============================================================================
