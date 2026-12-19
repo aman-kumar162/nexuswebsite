@@ -105,7 +105,7 @@ export const PORTFOLIO_PROJECTS = [
     title: 'Industrial VR Safety Simulator',
     client: 'HeavyMech Industries',
     timeline: '10 Weeks',
-    image: 'https://placehold.co/800x500/141414/ecece7?text=Unity+HDRP+VR+Factory+Simulator',
+    image: '/images/vr-factory.svg',
     featured: true,
     shortDesc: 'Interactive Unity HDRP training environment with physics-based machinery assembly.',
     summary:
@@ -126,7 +126,7 @@ export const PORTFOLIO_PROJECTS = [
     title: 'Apex Drift: Tactical Racer',
     client: 'NexusForge Original IP',
     timeline: '6 Months',
-    image: 'https://placehold.co/800x500/0a0a0a/ff3b00?text=Apex+Drift+3D+Multiplayer+Game',
+    image: '/images/apex-drift.svg',
     featured: true,
     shortDesc: 'Cross-platform multiplayer arcade racer built in Unity with custom shader pipelines.',
     summary:
@@ -193,7 +193,7 @@ export const PORTFOLIO_PROJECTS = [
     title: '3D Modular Interior Configurator',
     client: 'Lumina Living',
     timeline: '6 Weeks',
-    image: 'https://placehold.co/800x500/ecece7/0a0a0a?text=WebGL+3D+Product+Configurator',
+    image: '/images/interior-configurator.svg',
     featured: false,
     shortDesc: 'Browser-based real-time 3D furniture and lighting configurator with instant material swapping.',
     summary:
@@ -241,7 +241,7 @@ export const LIBRARY_ASSETS = [
     textures: '4K PBR (Albedo, Normal, ORM)',
     formats: '.FBX, .BLEND, .UNITYPACKAGE',
     rigged: 'Humanoid Skeleton + IK Controls',
-    img: 'https://placehold.co/600x400/0a0a0a/f6f6f3?text=3D+Rigged+Recon+Mech'
+    img: '/images/cyber-mech.svg'
   },
   {
     id: 'modular-warehouse',
@@ -251,7 +251,7 @@ export const LIBRARY_ASSETS = [
     textures: '4K PBR Trim Sheets + Decals',
     formats: '.FBX, .GLB, .UNITYPACKAGE',
     rigged: '45 Grid-Snapping Modular Pieces',
-    img: 'https://placehold.co/600x400/141414/ecece7?text=Modular+Factory+Environment'
+    img: '/images/modular-warehouse.svg'
   },
   {
     id: 'cnc-machine',
@@ -261,7 +261,7 @@ export const LIBRARY_ASSETS = [
     textures: '4K PBR + Emissive UI Screen',
     formats: '.FBX, .GLB, .BLEND',
     rigged: 'Animated Sliding Door & Spindle',
-    img: 'https://placehold.co/600x400/0a0a0a/ff3b00?text=CNC+Industrial+Twin+Asset'
+    img: '/images/cnc-machine.svg'
   },
   {
     id: 'interceptor-car',
@@ -271,7 +271,7 @@ export const LIBRARY_ASSETS = [
     textures: '4K PBR Exterior & Cockpit',
     formats: '.FBX, .UNITYPACKAGE, .GLB',
     rigged: 'Separated Wheels, Calipers & Steering',
-    img: 'https://placehold.co/600x400/ecece7/0a0a0a?text=3D+Drift+Vehicle+LODs'
+    img: '/images/interceptor-car.svg'
   },
   {
     id: 'scifi-corridor',
@@ -281,7 +281,7 @@ export const LIBRARY_ASSETS = [
     textures: '4K PBR (Metallic/Roughness)',
     formats: '.FBX, .BLEND, .GLB',
     rigged: 'Animated Airlock Doors',
-    img: 'https://placehold.co/600x400/1c1c1c/f6f6f3?text=Sci-Fi+Orbital+Corridor'
+    img: '/images/scifi-corridor.svg'
   },
   {
     id: 'drone-unit',
@@ -291,6 +291,6 @@ export const LIBRARY_ASSETS = [
     textures: '4K PBR + Lens Shader',
     formats: '.FBX, .GLB, .UNITYPACKAGE',
     rigged: 'Animated Rotors & Gimbal Camera',
-    img: 'https://placehold.co/600x400/27272a/ffffff?text=Autonomous+Survey+Drone'
+    img: '/images/drone-unit.svg'
   }
 ];

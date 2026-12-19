@@ -21,7 +21,7 @@ export default function StudioMarquee() {
       <div className="nf-marquee-track">
         {repeated.map((item, idx) => (
           <span key={`${item}-${idx}`} className="nf-marquee-item nf-mono">
-            <span className="nf-dot" aria-hidden="true" />
+
             <span>{item}</span>
           </span>
         ))}

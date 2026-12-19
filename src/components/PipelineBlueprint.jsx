@@ -1,36 +1,108 @@
-import React, { useState } from 'react';
-import { ShieldCheck } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Check, Code2, Layers3, Rocket, Workflow } from 'lucide-react';
 import DecryptedText from './motion/DecryptedText';
 
 const PIPELINE_STAGES = [
   {
     step: '01',
-    title: 'Architecture',
-    detail: 'API schemas, cloud topology, & performance budgets (<50ms SLA)'
+    title: 'UI & Design',
+    detail: 'User flows, wireframes, responsive layouts, & polished interface design'
   },
   {
     step: '02',
-    title: '3D & PBR',
-    detail: 'Clean quad topology, UV unwrapping, & calibrated 4K PBR textures'
+    title: 'Web Development',
+    detail: 'Accessible frontends and reliable backend features built for real users'
   },
   {
     step: '03',
-    title: 'Real-Time Build',
-    detail: 'React frontends, Unity HDRP shaders, & multiplayer netcode'
+    title: 'Integration & QA',
+    detail: 'Connect APIs and data, then verify performance across devices and browsers'
   },
   {
     step: '04',
-    title: 'Ship & Scale',
-    detail: 'CI/CD pipelines, store certification, & cross-platform telemetry'
+    title: 'Deploy & Scale',
+    detail: 'Production release, monitoring, and continuous improvements as you grow'
   }
 ];
 
+const ART = '#98ad8f';
+const LINE = 'rgba(245,241,232,0.48)';
+const SOFT = 'rgba(245,241,232,0.16)';
+const STAGE_ICONS = [Layers3, Code2, Workflow, Rocket];
+
+function PipelineIllustration({ stage }) {
+  const common = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' };
+  return (
+    <svg viewBox="0 0 800 300" className="nf-wireframe-svg nf-workflow-illustration" style={{ width: '100%', maxWidth: '520px', height: 'auto' }} fill="none" role="img" aria-label={`${stage.title} workflow illustration`}>
+      {stage.step === '01' && <g {...common}>
+        <rect x="88" y="35" width="624" height="230" rx="18" stroke={LINE} strokeWidth="3" />
+        <path d="M88 83h624" stroke={LINE} strokeWidth="3" />
+        <circle cx="119" cy="59" r="6" fill={ART} /><circle cx="143" cy="59" r="6" fill={SOFT} /><circle cx="167" cy="59" r="6" fill={SOFT} />
+        <rect x="120" y="111" width="170" height="122" rx="10" stroke={ART} strokeWidth="3" />
+        <path d="M142 139h90M142 160h124M142 181h105M142 207h66" stroke={LINE} strokeWidth="5" />
+        <rect x="320" y="111" width="356" height="76" rx="10" stroke={LINE} strokeWidth="3" />
+        <path d="M346 140h220M346 161h178" stroke={SOFT} strokeWidth="7" />
+        <rect x="320" y="205" width="170" height="28" rx="14" fill={ART} />
+        <rect x="510" y="205" width="166" height="28" rx="14" stroke={LINE} strokeWidth="3" />
+      </g>}
+      {stage.step === '02' && <g {...common}>
+        <rect x="96" y="30" width="608" height="240" rx="16" stroke={LINE} strokeWidth="3" />
+        <path d="M96 78h608" stroke={LINE} strokeWidth="3" />
+        <circle cx="126" cy="54" r="6" fill={ART} /><circle cx="150" cy="54" r="6" fill={SOFT} />
+        <path d="M132 112h118M160 142h149M160 172h120M160 202h185" stroke={ART} strokeWidth="6" />
+        <path d="M139 112l12 10-12 10M326 142l-12 10 12 10" stroke={LINE} strokeWidth="4" />
+        <path d="M390 108h268v132H390z" stroke={LINE} strokeWidth="3" />
+        <path d="M424 141h104M424 166h170M424 191h138" stroke={SOFT} strokeWidth="8" />
+        <path d="M604 221h36" stroke={ART} strokeWidth="7" />
+      </g>}
+      {stage.step === '03' && <g {...common}>
+        <path d="M178 150h444" stroke={SOFT} strokeWidth="5" strokeDasharray="10 14" />
+        <rect x="70" y="84" width="170" height="132" rx="18" stroke={ART} strokeWidth="4" />
+        <rect x="315" y="84" width="170" height="132" rx="18" stroke={LINE} strokeWidth="4" />
+        <rect x="560" y="84" width="170" height="132" rx="18" stroke={ART} strokeWidth="4" />
+        <path d="M112 125h86M112 151h58M112 177h76M357 125h86M357 151h58M357 177h76M602 125h86M602 151h58M602 177h76" stroke={SOFT} strokeWidth="7" />
+        <circle cx="240" cy="150" r="9" fill={ART} /><circle cx="485" cy="150" r="9" fill={ART} />
+        <path d="m230 140 10 10-10 10M475 140l10 10-10 10" stroke={ART} strokeWidth="4" />
+      </g>}
+      {stage.step === '04' && <g {...common}>
+        <path d="M135 150h530" stroke={LINE} strokeWidth="4" strokeDasharray="10 12" />
+        {[155, 320, 485, 650].map((x, i) => (
+          <g key={x}>
+            <circle cx={x} cy="150" r="48" fill="#34312c" stroke={i === 3 ? ART : LINE} strokeWidth="4" />
+            <path d={i === 0 ? `M${x - 18} 150h36M${x} 132v36` : i === 1 ? `M${x - 18} 150h36M${x - 9} 140l9 10 16-20` : i === 2 ? `M${x - 18} 150h36M${x} 132v36M${x - 13} 137l26 26` : `M${x - 17} 151l12 12 23-27`} stroke={i === 3 ? ART : LINE} strokeWidth="5" />
+          </g>
+        ))}
+      </g>}
+    </svg>
+  );
+}
+
 export default function PipelineBlueprint() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const cardRef = useRef(null);
   const activeStage = PIPELINE_STAGES[activeIdx];
 
+  useEffect(() => {
+    const node = cardRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting);
+    }, { threshold: 0.35 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveIdx((idx) => (idx + 1) % PIPELINE_STAGES.length);
+    }, 4200);
+    return () => window.clearInterval(timer);
+  }, [isVisible, activeIdx]);
+
   return (
-    <div className="nf-swiss-card overflow-hidden">
+    <div ref={cardRef} className="nf-swiss-card nf-workflow-card overflow-hidden h-100">
       {/* Top Blueprint Header */}
       <div
         className="px-3 px-sm-4 py-2 border-bottom nf-rule-light d-flex justify-content-between align-items-center nf-mono nf-muted-light"
@@ -38,89 +110,55 @@ export default function PipelineBlueprint() {
       >
         <DecryptedText text="PIPELINE // PRODUCTION_SPEC" />
         <span className="d-inline-flex align-items-center gap-2">
-          <span className="nf-dot" aria-hidden="true" />
+
           STAGE {activeStage.step}
         </span>
       </div>
 
-      {/* Interactive Wireframe Viewport */}
-      <div
-        className="p-4 nf-wireframe-grid-dark position-relative"
-        style={{ backgroundColor: 'var(--nf-ink)', color: 'var(--nf-paper)' }}
-      >
-        <div className="d-flex justify-content-center py-2">
-          <svg
-            viewBox="0 0 260 150"
-            className="nf-wireframe-svg"
-            style={{ width: '240px', height: '138px' }}
-            fill="none"
-            role="img"
-            aria-label="3D Isometric Pipeline Wireframe"
-          >
-            <polygon
-              points="130,14 216,52 216,112 130,140 44,112 44,52"
-              stroke="rgba(246,246,243,0.38)"
-              strokeWidth="1.2"
-            />
-            <polygon
-              points="130,30 192,58 130,88 68,58"
-              stroke="#ff3b00"
-              strokeWidth="1.7"
-              className="nf-wireframe-pulse"
-            />
-            <line x1="130" y1="14" x2="130" y2="140" stroke="rgba(246,246,243,0.22)" strokeDasharray="3 3" />
-            <line x1="44" y1="52" x2="130" y2="88" stroke="rgba(246,246,243,0.48)" />
-            <line x1="216" y1="52" x2="130" y2="88" stroke="rgba(246,246,243,0.48)" />
-            <line x1="130" y1="88" x2="130" y2="140" stroke="#ff3b00" strokeWidth="1.7" />
-            <circle cx="130" cy="88" r="4" fill="#ff3b00" />
-          </svg>
-        </div>
+      {/* Interactive web delivery workflow */}
+      <div className="nf-workflow-body" style={{ backgroundColor: 'var(--nf-ink)', color: 'var(--nf-paper)' }}>
+        <div className="nf-workflow-content">
+          
 
-        {/* Interactive Stage Selector Tabs */}
-        <div className="row g-2 mt-2">
-          {PIPELINE_STAGES.map((stage, idx) => {
-            const isActive = idx === activeIdx;
-            return (
-              <div className="col-6 col-sm-3" key={stage.step}>
-                <button
-                  type="button"
-                  onClick={() => setActiveIdx(idx)}
-                  className="w-100 text-start p-2 border transition-all"
-                  style={{
-                    backgroundColor: isActive ? 'var(--nf-paper)' : 'var(--nf-ink-surface)',
-                    color: isActive ? 'var(--nf-ink)' : 'var(--nf-paper)',
-                    borderColor: isActive ? 'var(--nf-paper)' : 'var(--nf-ink-rule)',
-                    borderRadius: 'var(--nf-radius)'
-                  }}
-                >
-                  <div className="nf-mono fw-bold" style={{ fontSize: '0.68rem', color: 'var(--nf-vermilion)' }}>
-                    {stage.step}
-                  </div>
-                  <div className="fw-semibold" style={{ fontSize: '0.74rem' }}>
-                    {stage.title}
-                  </div>
-                </button>
+          <div className="nf-workflow-panel" aria-live="polite">
+            <div key={activeStage.step} className="nf-workflow-stage-content">
+              <div className="nf-workflow-stage-heading">
+                <span className="nf-workflow-step-badge">{activeStage.step}</span>
+                <div>
+                  <div className="nf-workflow-kicker">WEB DELIVERY</div>
+                  <h3>{activeStage.title}</h3>
+                  <p>{activeStage.detail}</p>
+                </div>
               </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Active Stage Output Caption */}
-      <div
-        className="p-3 border-top nf-rule-light d-flex align-items-center justify-content-between gap-3"
-        style={{ backgroundColor: 'var(--nf-paper)' }}
-      >
-        <div className="d-flex align-items-center gap-2">
-          <ShieldCheck size={20} className="flex-shrink-0" />
-          <div>
-            <div className="fw-bold small">{activeStage.step} — {activeStage.title}</div>
-            <div className="nf-muted-light" style={{ fontSize: '0.76rem' }}>
-              {activeStage.detail}
+              <PipelineIllustration stage={activeStage} />
             </div>
           </div>
+          <div className="nf-workflow-cycle" aria-hidden="true">
+            <span key={activeStage.step} style={{ animationDuration: '4200ms' }} />
+          </div>
         </div>
-        <span className="nf-dot" aria-hidden="true" />
+
+        <nav className="nf-workflow-rail" aria-label="Web development process">
+          <div className="nf-workflow-rail-line" />
+          {PIPELINE_STAGES.map((stage, idx) => {
+            const Icon = STAGE_ICONS[idx];
+            const isActive = idx === activeIdx;
+            const isComplete = idx < activeIdx;
+            return (
+              <button
+                key={stage.step}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
+                className={`nf-workflow-rail-step ${isActive ? 'is-active' : ''} ${isComplete ? 'is-complete' : ''}`}
+                aria-label={`Step ${idx + 1}: ${stage.title}`}
+                aria-current={isActive ? 'step' : undefined}
+                title={stage.title}
+              >
+                {isComplete ? <Check size={16} /> : isActive ? <Icon size={17} /> : <span className="nf-workflow-rail-dot" />}
+              </button>
+            );
+          })}
+        </nav>
       </div>
     </div>
   );

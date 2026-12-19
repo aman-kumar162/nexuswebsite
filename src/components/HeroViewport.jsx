@@ -3,35 +3,37 @@ import { ArrowUpRight } from 'lucide-react';
 import DecryptedText from './motion/DecryptedText';
 
 const MODES = [
-  { id: 'mesh', label: '01 3D MESH', meta: 'OCTA-CORE // 4K PBR', stat: '120+ ASSETS' },
-  { id: 'system', label: '02 SYSTEMS', meta: 'CLOUD // <45MS SLA', stat: '99.9% UPTIME' },
-  { id: 'engine', label: '03 UNITY XR', meta: 'HDRP // 90 FPS LOCK', stat: '15+ TITLES' }
+  { id: 'web', label: '01 WEB APP', meta: 'WEB PLATFORM // RESPONSIVE', scope: 'RESPONSIVE WEB', stat: '50+ WEB APPS' },
+  { id: 'system', label: '02 SYSTEMS', meta: 'CLOUD SYSTEMS // <45MS SLA', scope: 'CLOUD INFRASTRUCTURE', stat: '99.9% UPTIME' },
+  { id: 'engine', label: '03 UNITY XR', meta: 'UNITY XR // HDRP 90 FPS', scope: 'REAL-TIME XR', stat: '15+ TITLES' }
 ];
 
 // Geometry definitions (vertices + edge pairs)
 const GEOMETRIES = {
-  mesh: {
+  web: {
     verts: [
-      [0, -1.25, 0],
-      [1.05, 0, 0],
-      [0, 0, 1.05],
-      [-1.05, 0, 0],
-      [0, 0, -1.05],
-      [0, 1.25, 0],
-      [0.62, -0.55, 0.62],
-      [-0.62, -0.55, 0.62],
-      [-0.62, 0.55, -0.62],
-      [0.62, 0.55, -0.62]
+      [-1.2, 0.78, 0.42], [1.2, 0.78, 0.42], [1.2, -0.78, 0.42], [-1.2, -0.78, 0.42],
+      [-1.2, 0.78, -0.42], [1.2, 0.78, -0.42], [1.2, -0.78, -0.42], [-1.2, -0.78, -0.42],
+      [-1.2, 0.42, 0.44], [1.2, 0.42, 0.44], [-0.58, 0.42, 0.44], [-0.58, -0.78, 0.44],
+      [-1.0, 0.18, 0.44], [-0.72, 0.18, 0.44], [-1.0, -0.05, 0.44], [-0.72, -0.05, 0.44],
+      [-1.0, -0.28, 0.44], [-0.72, -0.28, 0.44],
+      [-0.42, 0.15, 0.44], [0.35, 0.15, 0.44], [0.35, -0.2, 0.44], [-0.42, -0.2, 0.44],
+      [0.5, 0.15, 0.44], [1.0, 0.15, 0.44], [1.0, -0.2, 0.44], [0.5, -0.2, 0.44],
+      [-0.42, -0.36, 0.44], [1.0, -0.36, 0.44],
+      [-1.48, 0.5, -0.05], [1.48, 0.35, -0.05], [0, -1.12, -0.1], [0, 1.1, -0.1],
+      [-0.32, 0, -1.1], [0.32, 0, -1.1]
     ],
     edges: [
-      [0, 1], [0, 2], [0, 3], [0, 4],
-      [5, 1], [5, 2], [5, 3], [5, 4],
-      [1, 2], [2, 3], [3, 4], [4, 1],
-      [0, 6], [2, 6], [1, 6],
-      [0, 7], [2, 7], [3, 7],
-      [5, 8], [3, 8], [4, 8],
-      [5, 9], [1, 9], [4, 9]
-    ]
+      [0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4],
+      [0, 4], [1, 5], [2, 6], [3, 7],
+      [8, 9], [10, 11], [12, 13], [14, 15], [16, 17],
+      [18, 19], [19, 20], [20, 21], [21, 18], [22, 23], [23, 24], [24, 25], [25, 22],
+      [26, 27],
+      [0, 28], [28, 31], [1, 29], [29, 31], [2, 30], [30, 33],
+      [4, 32], [5, 33], [32, 33], [31, 8]
+    ],
+    nodes: [0, 1, 2, 3, 28, 29, 30, 31, 32, 33],
+    accentNodes: [28, 30, 33]
   },
   system: {
     verts: [
@@ -52,18 +54,21 @@ const GEOMETRIES = {
   },
   engine: {
     verts: [
-      [0, -1.35, 0],
-      [0.95, -0.35, 0.95], [-0.95, -0.35, 0.95], [-0.95, -0.35, -0.95], [0.95, -0.35, -0.95],
-      [0.65, 0.75, 0], [0, 0.75, 0.65], [-0.65, 0.75, 0], [0, 0.75, -0.65],
-      [0, 1.35, 0]
+      [-1.15, 0.42, 0.48], [0, 0.5, 0.56], [1.15, 0.42, 0.48],
+      [1.22, -0.3, 0.42], [0, -0.38, 0.56], [-1.22, -0.3, 0.42],
+      [-0.9, 0.2, 0.59], [-0.12, 0.22, 0.65], [-0.12, -0.18, 0.65], [-0.88, -0.16, 0.59],
+      [0.12, 0.22, 0.65], [0.9, 0.2, 0.59], [0.88, -0.16, 0.59], [0.12, -0.18, 0.65],
+      [-1.15, 0.3, -0.82], [-1.22, -0.22, -0.82], [1.15, 0.3, -0.82], [1.22, -0.22, -0.82],
+      [0, 0.62, -1.08], [0, -0.48, -1.08]
     ],
     edges: [
-      [0, 1], [0, 2], [0, 3], [0, 4],
-      [1, 2], [2, 3], [3, 4], [4, 1],
-      [1, 5], [1, 6], [2, 6], [2, 7], [3, 7], [3, 8], [4, 8], [4, 5],
-      [5, 6], [6, 7], [7, 8], [8, 5],
-      [9, 5], [9, 6], [9, 7], [9, 8]
-    ]
+      [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 5], [1, 4],
+      [6, 7], [7, 8], [8, 9], [9, 6],
+      [10, 11], [11, 12], [12, 13], [13, 10], [7, 10], [8, 13],
+      [0, 14], [5, 15], [2, 16], [3, 17], [14, 16], [15, 17], [16, 18], [18, 17]
+    ],
+    nodes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+    accentNodes: [1, 4, 7, 10]
   }
 };
 
@@ -72,7 +77,7 @@ export default function HeroViewport({ onOpenLibrary }) {
   const canvasRef = useRef(null);
   const pointerRef = useRef({ x: 0, y: 0, active: false });
   const angleRef = useRef({ rx: 0.45, ry: 0.6 });
-  const modeRef = useRef('mesh');
+  const modeRef = useRef('web');
 
   const activeMode = MODES[modeIdx];
   modeRef.current = activeMode.id;
@@ -83,6 +88,9 @@ export default function HeroViewport({ onOpenLibrary }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const accent = getComputedStyle(document.documentElement)
+      .getPropertyValue('--nf-accent')
+      .trim() || '#7c9077';
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let rafId = null;
 
@@ -120,14 +128,18 @@ export default function HeroViewport({ onOpenLibrary }) {
       const cosY = Math.cos(ry);
       const sinY = Math.sin(ry);
 
-      const geom = GEOMETRIES[modeRef.current] || GEOMETRIES.mesh;
-      const scale = Math.min(w, h) * 0.28;
+      const geom = GEOMETRIES[modeRef.current] || GEOMETRIES.web;
+      // Let the wide browser mesh use the viewport width while keeping all
+      // three rotating models safely inside the same frame.
+      const scale = modeRef.current === 'web'
+        ? Math.min(w * 0.38, h * 0.42)
+        : Math.min(w, h) * 0.34;
       const cx = w / 2;
       const cy = h / 2;
 
       // Subtle dashed orbital ring
       ctx.save();
-      ctx.strokeStyle = 'rgba(246, 246, 243, 0.14)';
+      ctx.strokeStyle = 'rgba(245, 241, 232, 0.14)';
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -154,7 +166,7 @@ export default function HeroViewport({ onOpenLibrary }) {
         const p1 = projected[a];
         const p2 = projected[b];
         const isAccent = idx % 6 === 0;
-        ctx.strokeStyle = isAccent ? '#ff3b00' : 'rgba(246, 246, 243, 0.55)';
+        ctx.strokeStyle = isAccent ? accent : 'rgba(245, 241, 232, 0.62)';
         ctx.lineWidth = isAccent ? 1.7 : 1.1;
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
@@ -163,8 +175,10 @@ export default function HeroViewport({ onOpenLibrary }) {
       });
 
       // Draw vertex nodes
+      const visibleNodes = geom.nodes || projected.map((_, idx) => idx);
       projected.forEach((p, idx) => {
-        ctx.fillStyle = idx === 0 || idx === projected.length - 1 ? '#ff3b00' : '#f6f6f3';
+        if (!visibleNodes.includes(idx)) return;
+        ctx.fillStyle = geom.accentNodes?.includes(idx) ? accent : '#f5f1e8';
         ctx.beginPath();
         ctx.arc(p.x, p.y, idx === 0 ? 3.5 : 2.3, 0, Math.PI * 2);
         ctx.fill();
@@ -202,17 +216,16 @@ export default function HeroViewport({ onOpenLibrary }) {
   return (
     <div
       className="nf-swiss-card-dark overflow-hidden"
-      style={{ backgroundColor: 'var(--nf-ink)', color: 'var(--nf-paper)' }}
+      style={{ backgroundColor: 'var(--nf-ink-surface)', color: 'var(--nf-paper)' }}
     >
       {/* Top Viewport Header */}
       <div
         className="px-3 py-2 border-bottom nf-rule-dark d-flex justify-content-between align-items-center nf-mono"
         style={{ fontSize: '0.7rem', backgroundColor: 'var(--nf-ink-surface)' }}
       >
-        <DecryptedText text={activeMode.meta} />
+        <DecryptedText key={activeMode.id} text={activeMode.meta} />
         <span className="d-inline-flex align-items-center gap-2">
-          <span className="nf-dot" aria-hidden="true" />
-          <span>INTERACTIVE 3D</span>
+          <span>{activeMode.scope}</span>
         </span>
       </div>
 
@@ -228,7 +241,7 @@ export default function HeroViewport({ onOpenLibrary }) {
               className="nf-mono border px-2 py-1"
               style={{
                 fontSize: '0.68rem',
-                borderRadius: 'var(--nf-radius)',
+                borderRadius: '999px',
                 backgroundColor: active ? 'var(--nf-paper)' : 'transparent',
                 color: active ? 'var(--nf-ink)' : 'var(--nf-muted-dark)',
                 borderColor: active ? 'var(--nf-paper)' : 'var(--nf-ink-rule)',
@@ -242,14 +255,14 @@ export default function HeroViewport({ onOpenLibrary }) {
       </div>
 
       {/* Real-Time 3D Projected Wireframe Stage */}
-      <div className="nf-wireframe-grid-dark position-relative" style={{ height: '245px' }}>
+      <div className="nf-viewport-stage position-relative" style={{ height: 'clamp(230px, 28vw, 340px)' }}>
         <canvas ref={canvasRef} className="w-100 h-100 d-block" style={{ cursor: 'crosshair' }} />
         <div
           className="position-absolute bottom-0 start-0 end-0 px-3 pb-2 d-flex justify-content-between nf-mono nf-muted-dark"
           style={{ fontSize: '0.66rem', pointerEvents: 'none' }}
         >
           <span>MOVE CURSOR TO TILT</span>
-          <span className="nf-vermilion">{activeMode.stat}</span>
+          <span className="nf-accent">{activeMode.stat}</span>
         </div>
       </div>
 
@@ -259,7 +272,7 @@ export default function HeroViewport({ onOpenLibrary }) {
         style={{ backgroundColor: 'var(--nf-ink-surface)' }}
       >
         <span className="nf-mono nf-muted-dark" style={{ fontSize: '0.7rem' }}>
-          NXF_VIEWPORT // WEBGL &amp; HDRP
+          NXF_VIEWPORT // WEB • 3D • XR
         </span>
         <button
           type="button"

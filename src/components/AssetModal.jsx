@@ -23,7 +23,7 @@ export default function AssetModal({ asset, onClose, onRequestLicense }) {
           <div className="modal-header px-4 py-3 border-bottom nf-rule-light d-flex align-items-center justify-content-between">
             <div>
               <div className="nf-eyebrow nf-muted-light mb-1">
-                <span className="nf-dot" aria-hidden="true" />
+
                 <span>Asset Technical Spec</span>
               </div>
               <h5 className="modal-title fw-bold mb-0">{asset.name}</h5>

@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import { ArrowLeft, Search, Triangle, FileCode2, PackageOpen, ExternalLink } from 'lucide-react';
 import { LIBRARY_ASSETS } from '../data/studioData';
 import AssetModal from '../components/AssetModal';
-import SquaresGrid from '../components/motion/SquaresGrid';
 import DecryptedText from '../components/motion/DecryptedText';
 import RevealText from '../components/motion/RevealText';
 import SpotlightCard from '../components/motion/SpotlightCard';
@@ -38,11 +37,6 @@ export default function ThreeDLibraryPage({ onNavigateHome }) {
     <div className="nf-fade-in min-vh-100 pt-5 nf-band-paper" style={{ borderBottom: 'none' }}>
       {/* Library Header & Live Search — Jet Black Contrast Band */}
       <header className="py-5 nf-band-ink mt-3 position-relative overflow-hidden">
-        <SquaresGrid
-          borderColor="rgba(246, 246, 243, 0.05)"
-          hoverFillColor="rgba(246, 246, 243, 0.045)"
-          accentFillColor="rgba(255, 59, 0, 0.14)"
-        />
         <div className="container nf-hero-content">
           <div className="mb-3">
             <button
@@ -57,7 +51,7 @@ export default function ThreeDLibraryPage({ onNavigateHome }) {
           <div className="row align-items-center g-4">
             <div className="col-lg-7">
               <div className="nf-eyebrow nf-muted-dark mb-2">
-                <span className="nf-dot" aria-hidden="true" />
+
                 <DecryptedText text="3D Repository // Game-Ready & Architectural PBR" />
               </div>
               <RevealText
@@ -133,7 +127,7 @@ export default function ThreeDLibraryPage({ onNavigateHome }) {
                   <RevealOnScroll delayMs={idx * 50} className="h-100">
                     <SpotlightCard
                       className="card h-100 nf-swiss-card overflow-hidden"
-                      spotlightColor="rgba(10, 10, 10, 0.04)"
+                      spotlightColor="rgba(40, 38, 34, 0.05)"
                     >
                       <div className="nf-portfolio-img-wrap" style={{ height: '200px' }}>
                         <img src={asset.img} alt={asset.name} />
@@ -147,7 +141,7 @@ export default function ThreeDLibraryPage({ onNavigateHome }) {
                         <h5 className="fw-bold mb-2">{asset.name}</h5>
                         <div className="d-flex flex-wrap gap-2 mb-4">
                           <span className="nf-tag-light d-inline-flex align-items-center">
-                            <Triangle size={12} className="me-1 nf-vermilion" />
+                            <Triangle size={12} className="me-1 nf-accent" />
                             {asset.tris}
                           </span>
                           <span className="nf-tag-light d-inline-flex align-items-center">

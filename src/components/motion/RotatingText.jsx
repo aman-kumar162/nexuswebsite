@@ -47,7 +47,7 @@ export default function RotatingText({
       }}
     >
       <span key={index} className="nf-rotating-word">
-        <span className="nf-dot me-2" aria-hidden="true" />
+
         {words[index]}
       </span>
     </span>

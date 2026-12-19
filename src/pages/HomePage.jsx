@@ -12,7 +12,6 @@ import {
   LayoutGrid
 } from 'lucide-react';
 import { STUDIO_METRICS, CORE_SERVICES, PORTFOLIO_PROJECTS, TESTIMONIALS } from '../data/studioData';
-import SquaresGrid from '../components/motion/SquaresGrid';
 import DecryptedText from '../components/motion/DecryptedText';
 import RevealText from '../components/motion/RevealText';
 import CountUp from '../components/motion/CountUp';
@@ -71,12 +70,11 @@ export default function HomePage({
     <div className="nf-fade-in">
       {/* 1. HERO SECTION — SWISS PAPER BAND WITH KINETIC TYPE & LIVE 3D VIEWPORT */}
       <header id="top" className="nf-hero">
-        <SquaresGrid />
         <div className="container nf-hero-content">
           <div className="row align-items-center gy-5 mb-5">
             <div className="col-lg-7">
               <div className="nf-eyebrow nf-muted-light mb-3">
-                <span className="nf-dot" aria-hidden="true" />
+
                 <DecryptedText text="Index 01 — Full-Cycle Digital & 3D Engineering" />
               </div>
 
@@ -89,7 +87,7 @@ export default function HomePage({
                 />
                 <RotatingText
                   words={[
-                    'Scalable Software',
+                    'Web Platforms',
                     'Real-Time 3D Worlds',
                     'Unity XR Systems',
                     'Multiplayer Games'
@@ -123,14 +121,14 @@ export default function HomePage({
           </div>
 
           {/* Architectural Telemetry Strip */}
-          <div className="nf-metric-panel nf-wireframe-grid overflow-hidden">
+          <div className="nf-metric-panel overflow-hidden">
             <div
               className="d-flex justify-content-between align-items-center px-3 px-sm-4 py-2 border-bottom nf-rule-light nf-mono nf-muted-light"
               style={{ fontSize: '0.72rem', backgroundColor: 'var(--nf-surface)' }}
             >
               <DecryptedText text="VIEWPORT // STUDIO_PIPELINE_METRICS" />
               <span className="d-inline-flex align-items-center gap-2">
-                <span className="nf-dot" aria-hidden="true" />
+
                 <DecryptedText text="LIVE PRODUCTION" />
               </span>
             </div>
@@ -156,59 +154,44 @@ export default function HomePage({
       <StudioMarquee />
 
       {/* 2. ABOUT US SECTION — CRISP WHITE BAND WITH INTERACTIVE PIPELINE BLUEPRINT */}
-      <section id="about" className="py-5 nf-band-white">
+      <section id="about" className="py-2 nf-band-white">
         <div className="container py-4">
-          <div className="row align-items-center gy-4">
-            <div className="col-lg-6">
-              <RevealOnScroll>
+          <div className="row align-items-stretch gy-4 gx-lg-5 nf-about-row">
+            <div className="col-lg-6 nf-about-column">
+              <RevealOnScroll className="h-100">
                 <PipelineBlueprint />
               </RevealOnScroll>
             </div>
 
-            <div className="col-lg-6 ps-lg-5">
-              <div className="nf-eyebrow nf-muted-light mb-2">
-                <span className="nf-dot" aria-hidden="true" />
+            <div className="col-lg-6 nf-about-column">
+              <div className="nf-about-copy">
+                <div className="nf-eyebrow nf-muted-light mb-1">
                 <DecryptedText text="About Studio" />
               </div>
               <RevealText
                 as="h2"
-                text="Bridging Enterprise Software Engineering with Real-Time 3D"
-                className="fw-bold display-6 mt-1 mb-3"
+                text="We Build Digital Products, End to End"
+                className="fw-bold nf-about-title"
                 style={{ letterSpacing: '-0.02em' }}
                 staggerMs={35}
               />
-              <p className="nf-muted-light mb-4">
-                We are a multidisciplinary technology studio combining full-stack software engineering with interactive 3D and game production. Whether you need a high-throughput cloud platform or an optimized Unity simulation, our teams deliver clean code and production-tested pipelines.
+              <p className="nf-muted-light nf-about-intro">
+                From polished web interfaces and enterprise platforms to real-time 3D, we take ideas from concept through launch.
               </p>
 
-              <div className="border-top nf-rule-light">
+              <div className="nf-about-points">
                 {[
-                  {
-                    num: '01',
-                    title: 'Agile, Milestone-Driven Development',
-                    desc: 'Transparent sprint demos, CI/CD delivery, and clear technical documentation at every stage.'
-                  },
-                  {
-                    num: '02',
-                    title: 'Dedicated In-House 3D Asset Library',
-                    desc: 'Accelerate prototyping and visual production with our modular repository of game-ready assets.'
-                  },
-                  {
-                    num: '03',
-                    title: 'Cross-Platform Deployment',
-                    desc: 'Seamless builds across Web, Windows, iOS, Android, XR headsets, and WebGL browsers.'
-                  }
-                ].map((item, idx) => (
-                  <RevealOnScroll key={item.num} delayMs={idx * 70}>
-                    <div className="py-3 border-bottom nf-rule-light d-flex align-items-start gap-3">
-                      <span className="nf-mono fw-bold nf-vermilion small pt-1">{item.num}</span>
-                      <div>
-                        <strong className="d-block">{item.title}</strong>
-                        <span className="nf-muted-light small">{item.desc}</span>
-                      </div>
-                    </div>
-                  </RevealOnScroll>
+                  { num: '01', title: 'Product Design', desc: 'Clear flows and usable interfaces.' },
+                  { num: '02', title: 'Full-Stack Build', desc: 'Web apps, APIs, and 3D.' },
+                  { num: '03', title: 'Release & Scale', desc: 'QA, launch, and ongoing support.' }
+                ].map((item) => (
+                  <div className="nf-about-point" key={item.num}>
+                    <span className="nf-about-point-num">{item.num}</span>
+                    <strong>{item.title}</strong>
+                    <span className="nf-muted-light">{item.desc}</span>
+                  </div>
                 ))}
+              </div>
               </div>
             </div>
           </div>
@@ -216,12 +199,12 @@ export default function HomePage({
       </section>
 
       {/* 3. CORE DEVELOPMENT SERVICES — JET BLACK EDITORIAL ROWS BAND */}
-      <section id="services" className="py-5 nf-band-ink">
+      <section id="services" className="py-5 nf-band-white nf-services-soft">
         <div className="container py-4">
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
             <div>
               <div className="nf-eyebrow nf-muted-dark mb-2">
-                <span className="nf-dot" aria-hidden="true" />
+
                 <DecryptedText text="Capabilities // 05 Disciplines" />
               </div>
               <RevealText
@@ -245,7 +228,7 @@ export default function HomePage({
                   <div className="nf-editorial-row py-4 px-2 px-sm-3">
                     <div className="row align-items-center gy-3">
                       <div className="col-lg-4 d-flex align-items-center gap-3">
-                        <span className="nf-mono nf-vermilion fw-bold small">0{idx + 1}</span>
+                        <span className="nf-mono nf-accent fw-bold small">0{idx + 1}</span>
                         <span
                           className="d-inline-flex align-items-center justify-content-center flex-shrink-0 border nf-rule-dark"
                           style={{ width: '38px', height: '38px', borderRadius: 'var(--nf-radius)' }}
@@ -281,7 +264,7 @@ export default function HomePage({
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
             <div>
               <div className="nf-eyebrow nf-muted-light mb-2">
-                <span className="nf-dot" aria-hidden="true" />
+
                 <DecryptedText text="Selected Work" />
               </div>
               <RevealText
@@ -320,7 +303,7 @@ export default function HomePage({
                 <RevealOnScroll delayMs={idx * 65} className="h-100">
                   <SpotlightCard
                     className="card h-100 nf-swiss-card overflow-hidden"
-                    spotlightColor="rgba(10, 10, 10, 0.045)"
+                    spotlightColor="rgba(40, 38, 34, 0.05)"
                   >
                     {project.domain && (
                       <div className="nf-browser-bar">
@@ -328,7 +311,7 @@ export default function HomePage({
                           <span /><span /><span />
                         </span>
                         <span className="text-truncate px-2">{project.domain}</span>
-                        <span className="nf-dot" aria-hidden="true" />
+
                       </div>
                     )}
                     <div className="nf-portfolio-img-wrap">
@@ -390,7 +373,7 @@ export default function HomePage({
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-2">
             <div>
               <div className="nf-eyebrow nf-muted-dark mb-2">
-                <span className="nf-dot" aria-hidden="true" />
+
                 <DecryptedText text="Client Feedback" />
               </div>
               <RevealText
@@ -410,10 +393,10 @@ export default function HomePage({
                 <RevealOnScroll delayMs={idx * 70} className="h-100">
                   <SpotlightCard
                     className="h-100 p-4 nf-swiss-card-dark d-flex flex-column"
-                    spotlightColor="rgba(255, 59, 0, 0.14)"
+                    spotlightColor="rgba(124, 144, 119, 0.16)"
                   >
                     <div className="d-flex align-items-center justify-content-between mb-3">
-                      <div className="d-flex gap-1 nf-vermilion">
+                      <div className="d-flex gap-1 nf-accent">
                         {[...Array(5)].map((_, i) => (
                           <Star key={i} size={14} fill="currentColor" />
                         ))}
@@ -458,7 +441,7 @@ export default function HomePage({
           <div className="row g-5 align-items-start">
             <div className="col-lg-5">
               <div className="nf-eyebrow nf-muted-light mb-2">
-                <span className="nf-dot" aria-hidden="true" />
+
                 <DecryptedText text="Start a Project" />
               </div>
               <RevealText
@@ -509,7 +492,7 @@ export default function HomePage({
               <RevealOnScroll>
                 <form
                   onSubmit={handleContactSubmit}
-                  className="p-4 p-md-5 nf-swiss-card"
+                  className="p-4 p-md-5 nf-swiss-card nf-contact-form-card"
                 >
                   {submitted && (
                     <div
@@ -522,7 +505,7 @@ export default function HomePage({
                       }}
                       role="alert"
                     >
-                      <CheckCircle2 size={20} className="mt-1 flex-shrink-0 nf-vermilion" />
+                      <CheckCircle2 size={20} className="mt-1 flex-shrink-0 nf-accent" />
                       <div>
                         <strong>Specification Received!</strong> Thank you—a NexusForge technical lead will review your requirements and contact you within 24 hours.
                       </div>

@@ -25,7 +25,7 @@ export default function Navbar({ activeRoute, onNavigateHome, onOpenPortfolio, o
               height: '28px',
               backgroundColor: 'var(--nf-ink)',
               color: 'var(--nf-paper)',
-              borderRadius: '2px',
+              borderRadius: 'var(--nf-radius-sm)',
               fontSize: '0.85rem'
             }}
           >
@@ -34,7 +34,7 @@ export default function Navbar({ activeRoute, onNavigateHome, onOpenPortfolio, o
           <span className="tracking-tight" style={{ letterSpacing: '-0.02em', fontSize: '1.05rem' }}>
             NEXUSFORGE
           </span>
-          <span className="nf-dot" aria-hidden="true" />
+
           <span className="nf-mono d-none d-sm-inline nf-muted-light" style={{ fontSize: '0.72rem' }}>
             // STUDIOS
           </span>

@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { ArrowRight, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_PROJECTS } from '../data/studioData';
-import SquaresGrid from '../components/motion/SquaresGrid';
 import DecryptedText from '../components/motion/DecryptedText';
 import RevealText from '../components/motion/RevealText';
 import SpotlightCard from '../components/motion/SpotlightCard';
@@ -25,11 +24,6 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
     <div className="nf-fade-in min-vh-100 pt-5">
       {/* Top Dynamic Case Study Spotlight — Jet Black Band */}
       <section className="py-5 nf-band-ink mt-3 position-relative overflow-hidden">
-        <SquaresGrid
-          borderColor="rgba(246, 246, 243, 0.05)"
-          hoverFillColor="rgba(246, 246, 243, 0.045)"
-          accentFillColor="rgba(255, 59, 0, 0.14)"
-        />
         <div className="container py-2 nf-hero-content">
           <div className="mb-4">
             <button
@@ -45,7 +39,7 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
             <div className="col-lg-6">
               <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
                 <span className="nf-tag-dark d-inline-flex align-items-center gap-2">
-                  <span className="nf-dot" aria-hidden="true" />
+
                   <DecryptedText text={spotlightProject.fullBadge} />
                 </span>
                 <span className="nf-tag-dark nf-muted-dark">
@@ -72,9 +66,9 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
                   <div className="col-sm-6" key={spec.label}>
                     <SpotlightCard
                       className="p-3 nf-swiss-card-dark h-100"
-                      spotlightColor="rgba(255, 59, 0, 0.14)"
+                      spotlightColor="rgba(124, 144, 119, 0.16)"
                     >
-                      <small className="nf-mono nf-vermilion d-block text-uppercase mb-1" style={{ fontSize: '0.7rem' }}>
+                      <small className="nf-mono nf-accent d-block text-uppercase mb-1" style={{ fontSize: '0.7rem' }}>
                         {spec.label}
                       </small>
                       <strong className="small">{spec.value}</strong>
@@ -117,7 +111,7 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
                       <span /><span /><span />
                     </span>
                     <span className="text-truncate px-2">{spotlightProject.domain}</span>
-                    <span className="nf-dot" aria-hidden="true" />
+
                   </div>
                 )}
                 <img
@@ -137,7 +131,7 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
             <div>
               <div className="nf-eyebrow nf-muted-light mb-1">
-                <span className="nf-dot" aria-hidden="true" />
+
                 <DecryptedText text="Archive Index" />
               </div>
               <h3 className="fw-bold mb-1">Complete Project Directory</h3>
@@ -175,7 +169,7 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
                   <RevealOnScroll delayMs={idx * 55} className="h-100">
                     <SpotlightCard
                       className="card h-100 nf-swiss-card overflow-hidden"
-                      spotlightColor="rgba(10, 10, 10, 0.045)"
+                      spotlightColor="rgba(40, 38, 34, 0.05)"
                       style={
                         isSelected
                           ? { borderColor: 'var(--nf-ink)', boxShadow: '0 0 0 1px var(--nf-ink)' }
@@ -188,7 +182,7 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
                             <span /><span /><span />
                           </span>
                           <span className="text-truncate px-2">{project.domain}</span>
-                          <span className="nf-dot" aria-hidden="true" />
+
                         </div>
                       )}
                       <div className="nf-portfolio-img-wrap" style={{ height: '185px' }}>

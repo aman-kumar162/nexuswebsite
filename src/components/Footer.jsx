@@ -15,7 +15,7 @@ export default function Footer({ onNavigateHome, onOpenPortfolio, onOpenLibrary 
                   height: '26px',
                   backgroundColor: 'var(--nf-paper)',
                   color: 'var(--nf-ink)',
-                  borderRadius: '2px',
+                  borderRadius: 'var(--nf-radius-sm)',
                   fontSize: '0.8rem'
                 }}
               >
@@ -24,7 +24,7 @@ export default function Footer({ onNavigateHome, onOpenPortfolio, onOpenLibrary 
               <span style={{ letterSpacing: '-0.02em', fontSize: '1.05rem', color: 'var(--nf-paper)' }}>
                 NEXUSFORGE
               </span>
-              <span className="nf-dot" aria-hidden="true" />
+
             </div>
             <p className="nf-muted-dark small pe-lg-4 mb-0">
               Engineering scalable web applications, custom enterprise software, real-time Unity experiences, and production-grade 3D assets.
@@ -92,7 +92,7 @@ export default function Footer({ onNavigateHome, onOpenPortfolio, onOpenLibrary 
                   className="btn btn-link p-0 text-decoration-none fw-medium small d-inline-flex align-items-center gap-1"
                   style={{ color: 'var(--nf-paper)' }}
                 >
-                  <span className="nf-dot" aria-hidden="true" />
+
                   3D Asset Library <ArrowUpRight size={14} />
                 </button>
               </li>
