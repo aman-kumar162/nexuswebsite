@@ -1,14 +1,14 @@
 :root {
-  --nf-paper: #f5f1e8;
-  --nf-surface: #fcfaf5;
-  --nf-concrete: #ebe5da;
-  --nf-rule: #d9d0c3;
-  --nf-ink: #282622;
-  --nf-ink-surface: #34312c;
-  --nf-ink-rule: #4b4640;
-  --nf-muted: #625c53;
-  --nf-muted-dark: #b8b0a5;
-  --nf-accent: #7c9077;
+  --nf-paper: #f3f5fb;
+  --nf-surface: #ffffff;
+  --nf-concrete: #e6eaf6;
+  --nf-rule: #d6dcee;
+  --nf-ink: #0a0e1f;
+  --nf-ink-surface: #121936;
+  --nf-ink-rule: #27315a;
+  --nf-muted: #586082;
+  --nf-muted-dark: #a9b3d6;
+  --nf-accent: #7c6cff;
   --nf-radius: 18px;
   --nf-radius-sm: 9px;
   --nf-radius-lg: 24px;
@@ -83,7 +83,7 @@ body {
 .nf-navbar {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  background-color: rgba(245, 241, 232, 0.94);
+  background-color: rgba(243, 245, 251, 0.94);
   border-bottom: 1px solid var(--nf-rule);
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
@@ -104,8 +104,8 @@ body {
 .nf-hero {
   background-color: var(--nf-paper);
   background-image:
-    radial-gradient(ellipse 38% 54% at 80% 48%, rgba(124, 144, 119, 0.2), transparent 72%),
-    radial-gradient(ellipse 34% 48% at 18% 34%, rgba(207, 193, 165, 0.2), transparent 74%),
+    radial-gradient(ellipse 38% 54% at 80% 48%, rgba(124, 108, 255, 0.2), transparent 72%),
+    radial-gradient(ellipse 34% 48% at 18% 34%, rgba(34, 211, 238, 0.2), transparent 74%),
     linear-gradient(132deg, #f3efe5 0%, #fbf8f1 52%, #eee8dd 100%);
   color: var(--nf-ink);
   padding: 124px 0 72px;
@@ -115,7 +115,7 @@ body {
 }
 
 .nf-wireframe-grid-dark {
-  background-image: radial-gradient(circle at 50% 50%, rgba(124, 144, 119, 0.08), transparent 62%);
+  background-image: radial-gradient(circle at 50% 50%, rgba(124, 108, 255, 0.08), transparent 62%);
 }
 
 .nf-workflow-card {
@@ -273,7 +273,7 @@ body {
   overflow: hidden;
   margin: 14px 2px 0;
   border-radius: 999px;
-  background: rgba(245, 241, 232, .12);
+  background: rgba(243, 245, 251, .12);
 }
 
 .nf-workflow-cycle span {
@@ -401,7 +401,7 @@ body {
 
 .nf-viewport-stage {
   background-color: var(--nf-ink);
-  background-image: radial-gradient(circle at 50% 48%, rgba(124, 144, 119, 0.16), transparent 52%);
+  background-image: radial-gradient(circle at 50% 48%, rgba(124, 108, 255, 0.16), transparent 52%);
 }
 
 .nf-metric-panel {
@@ -449,7 +449,7 @@ body {
 
 #services.nf-services-soft {
   background:
-    radial-gradient(ellipse 42% 70% at 92% 12%, rgba(124, 144, 119, .12), transparent 72%),
+    radial-gradient(ellipse 42% 70% at 92% 12%, rgba(124, 108, 255, .12), transparent 72%),
     linear-gradient(135deg, #f1eee5 0%, #faf8f2 52%, #eeece3 100%);
 }
 
@@ -459,16 +459,16 @@ body {
   border: 1px solid var(--nf-rule);
   border-radius: var(--nf-radius);
   background: rgba(252, 250, 245, .82);
-  box-shadow: 0 5px 18px rgba(40, 38, 34, .035);
+  box-shadow: 0 5px 18px rgba(10, 14, 31, .035);
   transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background-color .22s ease;
 }
 
 #services.nf-services-soft .nf-editorial-row:first-child { border-top: 1px solid var(--nf-rule); }
 #services.nf-services-soft .nf-editorial-row:hover {
   transform: translateY(-3px);
-  border-color: rgba(124, 144, 119, .62);
+  border-color: rgba(124, 108, 255, .62);
   background: var(--nf-surface);
-  box-shadow: 0 12px 28px rgba(40, 38, 34, .085);
+  box-shadow: 0 12px 28px rgba(10, 14, 31, .085);
 }
 #services.nf-services-soft .nf-muted-dark { color: var(--nf-muted) !important; }
 #services.nf-services-soft .nf-tag-dark {
@@ -627,8 +627,8 @@ body {
 }
 
 .btn-nf-ink:hover {
-  background-color: #3b3832;
-  border-color: #3b3832;
+  background-color: #1b2450;
+  border-color: #1b2450;
   color: var(--nf-surface);
 }
 
@@ -685,7 +685,7 @@ body {
 
 .nf-input:focus {
   border-color: var(--nf-ink) !important;
-  box-shadow: 0 0 0 3px rgba(124, 144, 119, 0.18) !important;
+  box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.18) !important;
 }
 
 .nf-input-dark {
@@ -724,7 +724,7 @@ body {
 .nf-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(40, 38, 34, 0.66);
+  background: rgba(10, 14, 31, 0.66);
   backdrop-filter: blur(4px);
   z-index: 1055;
   display: flex;
@@ -807,7 +807,7 @@ body {
   opacity: 0;
   background: radial-gradient(
     340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    var(--spotlight-color, rgba(124, 144, 119, 0.16)),
+    var(--spotlight-color, rgba(124, 108, 255, 0.16)),
     transparent 65%
   );
   transition: opacity 0.25s ease;
@@ -900,7 +900,7 @@ body {
 }
 
 .nf-rotating-wrap:hover {
-  background-color: #3b3832;
+  background-color: #1b2450;
 }
 
 .nf-rotating-word {
@@ -934,3 +934,48 @@ body {
     animation: none !important;
   }
 }
+
+/* ===== Dark hero: midnight, aurora glow, gradient type ===== */
+.nf-hero {
+  background-color: #070a18;
+  background-image:
+    radial-gradient(ellipse 45% 60% at 82% 40%, rgba(124,108,255,.38), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 8% 90%, rgba(34,211,238,.22), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 50% 0%, rgba(236,72,153,.16), transparent 70%),
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: auto, auto, auto, 56px 56px, 56px 56px;
+  color: #f3f5fb;
+  border-bottom: 1px solid var(--nf-ink-rule);
+}
+.nf-hero::after { /* fade grid into next band */
+  content: ''; position: absolute; inset: auto 0 0 0; height: 120px;
+  background: linear-gradient(transparent, rgba(7,10,24,.9)); pointer-events: none;
+}
+.nf-hero .nf-hero-content { position: relative; z-index: 1; }
+.nf-hero .nf-muted-light { color: var(--nf-muted-dark) !important; }
+.nf-hero .nf-rule-light { border-color: var(--nf-ink-rule) !important; }
+.nf-hero h1 { color: #fff; text-shadow: 0 2px 40px rgba(124,108,255,.35); }
+.nf-hero .nf-rotating-wrap {
+  background: linear-gradient(100deg, #7c6cff, #22d3ee); color: #060818; font-weight: 800;
+  box-shadow: 0 10px 40px -8px rgba(124,108,255,.7);
+}
+.nf-hero .btn-nf-ink { background: linear-gradient(100deg, #7c6cff, #22d3ee); border: 0; color: #060818; font-weight: 700; box-shadow: 0 10px 30px -8px rgba(124,108,255,.7); }
+.nf-hero .btn-nf-ink:hover { filter: brightness(1.1); transform: translateY(-2px); }
+.nf-hero .btn-nf-outline-ink { color: #fff; border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.05); backdrop-filter: blur(8px); }
+.nf-hero .btn-nf-outline-ink:hover { background: #fff; color: #060818; border-color: #fff; }
+.nf-hero .nf-metric-panel { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); backdrop-filter: blur(14px); }
+.nf-hero .nf-metric-panel > div:first-child { background: transparent !important; }
+.nf-hero .nf-metric-cell { border-color: rgba(255,255,255,.1); }
+.nf-hero .nf-metric-cell:hover { background: rgba(124,108,255,.12); }
+.nf-hero .display-6 { background: linear-gradient(100deg, #fff, #a9b3d6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Hero 3D stage: bare canvas, object sits directly on the hero background */
+.nf-stage { position: relative; height: clamp(340px, 34vw, 480px); }
+.nf-stage canvas { width: 100%; height: 100%; display: block; }
+.nf-stage-label { position: absolute; top: 4px; left: 0; right: 0; display: flex; justify-content: space-between; font-size: .68rem; color: var(--nf-muted-dark); pointer-events: none; }
+.nf-stage-caption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; color: #fff; pointer-events: none; }
+.nf-stage-caption button { pointer-events: auto; background: none; border: 0; color: #fff; font-size: .72rem; display: inline-flex; gap: 4px; align-items: center; }
+/* caption moves to the top, under the label row */
+.nf-stage-caption { top: 30px; bottom: auto; align-items: flex-start; }
+.nf-rotating-wrap { white-space: nowrap; max-width: 100%; }

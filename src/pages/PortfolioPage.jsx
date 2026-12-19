@@ -66,7 +66,7 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
                   <div className="col-sm-6" key={spec.label}>
                     <SpotlightCard
                       className="p-3 nf-swiss-card-dark h-100"
-                      spotlightColor="rgba(124, 144, 119, 0.16)"
+                      spotlightColor="rgba(124, 108, 255, 0.16)"
                     >
                       <small className="nf-mono nf-accent d-block text-uppercase mb-1" style={{ fontSize: '0.7rem' }}>
                         {spec.label}
@@ -169,7 +169,7 @@ export default function PortfolioPage({ selectedProjectId, onSelectProject, onNa
                   <RevealOnScroll delayMs={idx * 55} className="h-100">
                     <SpotlightCard
                       className="card h-100 nf-swiss-card overflow-hidden"
-                      spotlightColor="rgba(40, 38, 34, 0.05)"
+                      spotlightColor="rgba(10, 14, 31, 0.05)"
                       style={
                         isSelected
                           ? { borderColor: 'var(--nf-ink)', boxShadow: '0 0 0 1px var(--nf-ink)' }

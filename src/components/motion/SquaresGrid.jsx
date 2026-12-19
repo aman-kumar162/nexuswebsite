@@ -2,9 +2,9 @@ import React, { useEffect, useRef } from 'react';
 
 export default function SquaresGrid({
   squareSize = 36,
-  borderColor = 'rgba(40, 38, 34, 0.07)',
-  hoverFillColor = 'rgba(40, 38, 34, 0.05)',
-  accentFillColor = 'rgba(124, 144, 119, 0.12)',
+  borderColor = 'rgba(10, 14, 31, 0.07)',
+  hoverFillColor = 'rgba(10, 14, 31, 0.05)',
+  accentFillColor = 'rgba(124, 108, 255, 0.12)',
   speed = 0.25,
   className = ''
 }) {

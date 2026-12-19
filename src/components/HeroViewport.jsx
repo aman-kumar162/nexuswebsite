@@ -1,286 +1,227 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import DecryptedText from './motion/DecryptedText';
+import * as THREE from 'three';
+import { PORTFOLIO_PROJECTS } from '../data/studioData';
 
+const site = (id) => PORTFOLIO_PROJECTS.find((p) => p.id === id);
+const SITES = ['krisaw-india', 'dashing-loots', 'palace-junga', 'marvel-adventures'].map(site);
+
+// Order matches the rotating headline words in HomePage.
 const MODES = [
-  { id: 'web', label: '01 WEB APP', meta: 'WEB PLATFORM // RESPONSIVE', scope: 'RESPONSIVE WEB', stat: '50+ WEB APPS' },
-  { id: 'system', label: '02 SYSTEMS', meta: 'CLOUD SYSTEMS // <45MS SLA', scope: 'CLOUD INFRASTRUCTURE', stat: '99.9% UPTIME' },
-  { id: 'engine', label: '03 UNITY XR', meta: 'UNITY XR // HDRP 90 FPS', scope: 'REAL-TIME XR', stat: '15+ TITLES' }
-];
+  { id: 'krisaw-india', front: 0 },
+  { id: 'dashing-loots', front: 1 },
+  { id: 'palace-junga', front: 2 },
+  { id: 'marvel-adventures', front: 3 },
+  { meta: 'REAL-TIME 3D', stat: '4K PBR PIPELINE' },
+  { meta: 'UNITY XR', stat: 'HDRP // 90 FPS' },
+  { meta: 'MULTIPLAYER GAMES', stat: '15+ TITLES' }
+].map((m) => (m.id ? { ...m, meta: site(m.id).title, stat: site(m.id).domain } : m));
 
-// Geometry definitions (vertices + edge pairs)
-const GEOMETRIES = {
-  web: {
-    verts: [
-      [-1.2, 0.78, 0.42], [1.2, 0.78, 0.42], [1.2, -0.78, 0.42], [-1.2, -0.78, 0.42],
-      [-1.2, 0.78, -0.42], [1.2, 0.78, -0.42], [1.2, -0.78, -0.42], [-1.2, -0.78, -0.42],
-      [-1.2, 0.42, 0.44], [1.2, 0.42, 0.44], [-0.58, 0.42, 0.44], [-0.58, -0.78, 0.44],
-      [-1.0, 0.18, 0.44], [-0.72, 0.18, 0.44], [-1.0, -0.05, 0.44], [-0.72, -0.05, 0.44],
-      [-1.0, -0.28, 0.44], [-0.72, -0.28, 0.44],
-      [-0.42, 0.15, 0.44], [0.35, 0.15, 0.44], [0.35, -0.2, 0.44], [-0.42, -0.2, 0.44],
-      [0.5, 0.15, 0.44], [1.0, 0.15, 0.44], [1.0, -0.2, 0.44], [0.5, -0.2, 0.44],
-      [-0.42, -0.36, 0.44], [1.0, -0.36, 0.44],
-      [-1.48, 0.5, -0.05], [1.48, 0.35, -0.05], [0, -1.12, -0.1], [0, 1.1, -0.1],
-      [-0.32, 0, -1.1], [0.32, 0, -1.1]
-    ],
-    edges: [
-      [0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4],
-      [0, 4], [1, 5], [2, 6], [3, 7],
-      [8, 9], [10, 11], [12, 13], [14, 15], [16, 17],
-      [18, 19], [19, 20], [20, 21], [21, 18], [22, 23], [23, 24], [24, 25], [25, 22],
-      [26, 27],
-      [0, 28], [28, 31], [1, 29], [29, 31], [2, 30], [30, 33],
-      [4, 32], [5, 33], [32, 33], [31, 8]
-    ],
-    nodes: [0, 1, 2, 3, 28, 29, 30, 31, 32, 33],
-    accentNodes: [28, 30, 33]
-  },
-  system: {
-    verts: [
-      [-0.85, -0.85, -0.85], [0.85, -0.85, -0.85], [0.85, 0.85, -0.85], [-0.85, 0.85, -0.85],
-      [-0.85, -0.85, 0.85], [0.85, -0.85, 0.85], [0.85, 0.85, 0.85], [-0.85, 0.85, 0.85],
-      [-0.42, -0.42, -0.42], [0.42, -0.42, -0.42], [0.42, 0.42, -0.42], [-0.42, 0.42, -0.42],
-      [-0.42, -0.42, 0.42], [0.42, -0.42, 0.42], [0.42, 0.42, 0.42], [-0.42, 0.42, 0.42]
-    ],
-    edges: [
-      [0, 1], [1, 2], [2, 3], [3, 0],
-      [4, 5], [5, 6], [6, 7], [7, 4],
-      [0, 4], [1, 5], [2, 6], [3, 7],
-      [8, 9], [9, 10], [10, 11], [11, 8],
-      [12, 13], [13, 14], [14, 15], [15, 12],
-      [8, 12], [9, 13], [10, 14], [11, 15],
-      [0, 8], [2, 10], [5, 13], [7, 15]
-    ]
-  },
-  engine: {
-    verts: [
-      [-1.15, 0.42, 0.48], [0, 0.5, 0.56], [1.15, 0.42, 0.48],
-      [1.22, -0.3, 0.42], [0, -0.38, 0.56], [-1.22, -0.3, 0.42],
-      [-0.9, 0.2, 0.59], [-0.12, 0.22, 0.65], [-0.12, -0.18, 0.65], [-0.88, -0.16, 0.59],
-      [0.12, 0.22, 0.65], [0.9, 0.2, 0.59], [0.88, -0.16, 0.59], [0.12, -0.18, 0.65],
-      [-1.15, 0.3, -0.82], [-1.22, -0.22, -0.82], [1.15, 0.3, -0.82], [1.22, -0.22, -0.82],
-      [0, 0.62, -1.08], [0, -0.48, -1.08]
-    ],
-    edges: [
-      [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 5], [1, 4],
-      [6, 7], [7, 8], [8, 9], [9, 6],
-      [10, 11], [11, 12], [12, 13], [13, 10], [7, 10], [8, 13],
-      [0, 14], [5, 15], [2, 16], [3, 17], [14, 16], [15, 17], [16, 18], [18, 17]
-    ],
-    nodes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
-    accentNodes: [1, 4, 7, 10]
-  }
-};
+const VIOLET = 0x7c6cff, CYAN = 0x22d3ee, PINK = 0xec4899, DARK = 0x141a3a;
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, metalness: 0.5, roughness: 0.3, ...o });
+const glow = (color) => mat(color, { emissive: color, emissiveIntensity: 0.9, metalness: 0.1 });
+const mesh = (geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); return o; };
+const flat = (color) => new THREE.MeshBasicMaterial({ color });
 
-export default function HeroViewport({ onOpenLibrary }) {
-  const [modeIdx, setModeIdx] = useState(0);
-  const canvasRef = useRef(null);
-  const pointerRef = useRef({ x: 0, y: 0, active: false });
-  const angleRef = useRef({ rx: 0.45, ry: 0.6 });
-  const modeRef = useRef('web');
+// ---- real client sites on floating 3D browser windows ----
+const W = 3.0, H = 1.9;
+const loader = new THREE.TextureLoader();
+function shot(url) {
+  const m = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  loader.load(url, (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    // "cover" crop anchored to the top of the page, like a browser view
+    const ia = tex.image.width / tex.image.height, pa = W / H;
+    if (ia < pa) { tex.repeat.y = ia / pa; tex.offset.y = 1 - tex.repeat.y; }
+    else { tex.repeat.x = pa / ia; }
+    m.map = tex; m.needsUpdate = true;
+  });
+  return m;
+}
 
-  const activeMode = MODES[modeIdx];
-  modeRef.current = activeMode.id;
+function buildBrowser(s, { x = 0, y = 0, z = 0, ry = 0, dim = false } = {}) {
+  const g = new THREE.Group();
+  const box = (w, h, d, m, px = 0, py = 0, pz = 0) => mesh(new THREE.BoxGeometry(w, h, d), m, px, py, pz);
+  g.add(box(W + 0.16, H + 0.42, 0.1, mat(DARK, { metalness: 0.6 })));
+  g.add(box(W + 0.16, 0.06, 0.12, flat(dim ? VIOLET : CYAN), 0, H / 2 + 0.2, 0));
+  [PINK, 0xfacc15, CYAN].forEach((c, i) => g.add(mesh(new THREE.SphereGeometry(0.045, 12, 12), flat(c), -W / 2 + 0.1 + i * 0.13, H / 2 + 0.03, 0.07)));
+  g.add(box(1.5, 0.11, 0.02, flat(0x27315a), 0.2, H / 2 + 0.03, 0.06));
+  g.add(mesh(new THREE.PlaneGeometry(W, H), shot(s.image), 0, -0.1, 0.06));
+  if (dim) g.traverse((o) => { if (o.material?.color) o.material.color.multiplyScalar(0.45); });
+  g.position.set(x, y, z);
+  g.rotation.y = ry;
+  return g;
+}
+
+function buildSites(front) {
+  const g = new THREE.Group();
+  g.add(buildBrowser(SITES[front]));
+  g.add(buildBrowser(SITES[(front + 1) % 4], { x: 1.5, y: 0.45, z: -1.5, ry: -0.35, dim: true }));
+  g.add(buildBrowser(SITES[(front + 2) % 4], { x: -1.6, y: -0.3, z: -1.8, ry: 0.35, dim: true }));
+  return g;
+}
+
+// ---- 3D / XR / game models ----
+function build3D() {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.TorusKnotGeometry(0.75, 0.26, 180, 24), mat(VIOLET, { metalness: 0.85, roughness: 0.15 })));
+  const shell = mesh(new THREE.IcosahedronGeometry(1.45, 1), new THREE.MeshBasicMaterial({ color: CYAN, wireframe: true, transparent: true, opacity: 0.35 }));
+  shell.name = 'spin';
+  g.add(shell);
+  return g;
+}
+
+function buildXR() {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.BoxGeometry(2.1, 1, 0.9), mat(0x4552a8, { roughness: 0.4 })));
+  g.add(mesh(new THREE.BoxGeometry(2.0, 0.85, 0.06), mat(0x05070f, { metalness: 0.9, roughness: 0.1 }), 0, 0, 0.47));
+  [-0.5, 0.5].forEach((x) => {
+    const lens = mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.05, 32), glow(CYAN), x, 0, 0.51);
+    lens.rotation.x = Math.PI / 2;
+    g.add(lens);
+  });
+  g.add(mesh(new THREE.BoxGeometry(2.1, 0.06, 0.05), glow(VIOLET), 0, 0.5, 0.2));
+  const strap = mesh(new THREE.TorusGeometry(1.0, 0.07, 12, 48), mat(0x0f1430));
+  strap.rotation.y = Math.PI / 2; strap.scale.set(1, 0.8, 1.15); strap.position.z = -0.55;
+  g.add(strap);
+  g.rotation.x = 0.15;
+  return g;
+}
+
+function buildGame() {
+  const g = new THREE.Group();
+  const body = mat(0x4552a8, { roughness: 0.35 });
+  g.add(mesh(new THREE.BoxGeometry(1.9, 0.7, 0.45), body));
+  [-1, 1].forEach((s) => {
+    const grip = mesh(new THREE.SphereGeometry(0.5, 32, 24), body, s * 0.95, -0.2, 0);
+    grip.scale.set(0.8, 1.3, 0.5);
+    grip.rotation.z = s * 0.25;
+    g.add(grip);
+  });
+  [-0.55, 0.45].forEach((x, i) => {
+    const stick = mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.18, 24), mat(0x05070f), x, i ? -0.1 : 0.05, 0.3);
+    stick.rotation.x = Math.PI / 2;
+    g.add(stick);
+  });
+  [[0.8, 0.22, CYAN], [0.98, 0.05, PINK], [0.62, 0.05, VIOLET], [0.8, -0.12, 0xfacc15]].forEach(([x, y, c]) => g.add(mesh(new THREE.SphereGeometry(0.075, 16, 16), glow(c), x, y + 0.15, 0.25)));
+  g.add(mesh(new THREE.BoxGeometry(0.34, 0.09, 0.07), mat(0x05070f), -0.8, 0.2, 0.25));
+  g.add(mesh(new THREE.BoxGeometry(0.09, 0.34, 0.07), mat(0x05070f), -0.8, 0.2, 0.25));
+  g.add(mesh(new THREE.BoxGeometry(1.4, 0.04, 0.05), glow(VIOLET), 0, 0.37, 0.1));
+  g.rotation.x = 0.2;
+  return g;
+}
+
+export default function HeroViewport({ mode = 0, onOpenPortfolio, onOpenLibrary }) {
+  const hostRef = useRef(null);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+  const m = MODES[mode] || MODES[0];
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const host = hostRef.current;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    host.appendChild(renderer.domElement);
 
-    const accent = getComputedStyle(document.documentElement)
-      .getPropertyValue('--nf-accent')
-      .trim() || '#7c9077';
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let rafId = null;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+    camera.position.set(0, 0.2, 8.2);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 5); scene.add(key);
+    const p1 = new THREE.PointLight(VIOLET, 60, 14); p1.position.set(-3, 1, 3); scene.add(p1);
+    const p2 = new THREE.PointLight(CYAN, 60, 14); p2.position.set(3, -1, 2); scene.add(p2);
+
+    const ring = mesh(new THREE.RingGeometry(2.4, 2.47, 96), new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.5, side: THREE.DoubleSide }), 0, -1.7, 0);
+    ring.rotation.x = -Math.PI / 2; scene.add(ring);
+
+    const pts = new Float32Array(240 * 3).map(() => (Math.random() - 0.5) * 11);
+    const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pts, 3));
+    const dust = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xa9b3d6, size: 0.03, transparent: true, opacity: 0.7 }));
+    scene.add(dust);
+
+    // other models are ~2 units wide; sites need to be scaled down to fit the same frame
+    const sites = [0, 1, 2, 3].map(buildSites);
+    const models = [...sites, build3D(), buildXR(), buildGame()];
+    const base = models.map((o) => (sites.includes(o) ? 0.95 : 1));
+    const stage = new THREE.Group();
+    models.forEach((o) => { o.scale.setScalar(0.0001); stage.add(o); });
+    scene.add(stage);
 
     const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = parent.clientWidth;
-      const h = parent.clientHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const { clientWidth: w, clientHeight: h } = host;
+      renderer.setSize(w, h);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
     };
+    const ro = new ResizeObserver(resize); ro.observe(host); resize();
 
-    resize();
-    window.addEventListener('resize', resize);
+    const ptr = { x: 0, y: 0 };
+    const move = (e) => {
+      const r = host.getBoundingClientRect();
+      ptr.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ptr.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    };
+    const leave = () => { ptr.x = 0; ptr.y = 0; };
+    host.addEventListener('pointermove', move);
+    host.addEventListener('pointerleave', leave);
 
-    const renderFrame = () => {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      ctx.clearRect(0, 0, w, h);
-
-      if (!prefersReduced) {
-        const targetSpeedY = pointerRef.current.active ? pointerRef.current.x * 0.018 : 0.0065;
-        const targetSpeedX = pointerRef.current.active ? pointerRef.current.y * 0.014 : 0.0025;
-        angleRef.current.ry += targetSpeedY;
-        angleRef.current.rx += targetSpeedX;
-      }
-
-      const { rx, ry } = angleRef.current;
-      const cosX = Math.cos(rx);
-      const sinX = Math.sin(rx);
-      const cosY = Math.cos(ry);
-      const sinY = Math.sin(ry);
-
-      const geom = GEOMETRIES[modeRef.current] || GEOMETRIES.web;
-      // Let the wide browser mesh use the viewport width while keeping all
-      // three rotating models safely inside the same frame.
-      const scale = modeRef.current === 'web'
-        ? Math.min(w * 0.38, h * 0.42)
-        : Math.min(w, h) * 0.34;
-      const cx = w / 2;
-      const cy = h / 2;
-
-      // Subtle dashed orbital ring
-      ctx.save();
-      ctx.strokeStyle = 'rgba(245, 241, 232, 0.14)';
-      ctx.lineWidth = 1;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, scale * 1.48, scale * 0.48, -0.22, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      const projected = geom.verts.map(([vx, vy, vz]) => {
-        // Rotate Y then X
-        const x1 = vx * cosY - vz * sinY;
-        const z1 = vx * sinY + vz * cosY;
-        const y2 = vy * cosX - z1 * sinX;
-        const z2 = vy * sinX + z1 * cosX;
-        const perspective = 3.6 / (3.6 - z2);
-        return {
-          x: cx + x1 * scale * perspective,
-          y: cy + y2 * scale * perspective,
-          z: z2
-        };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf, t = 0, spin = 0;
+    const loop = () => {
+      t += 0.016; spin += reduced ? 0 : 0.008;
+      const active = modeRef.current;
+      models.forEach((o, i) => {
+        const target = i === active ? base[i] : 0;
+        const s = o.scale.x + (target - o.scale.x) * 0.1;
+        o.scale.setScalar(Math.max(s, 0.0001));
+        o.visible = s >= 0.005;
+        const sh = o.getObjectByName('spin');
+        if (sh) { sh.rotation.y = spin * 1.5; sh.rotation.x = spin; }
       });
-
-      // Draw edges
-      geom.edges.forEach(([a, b], idx) => {
-        const p1 = projected[a];
-        const p2 = projected[b];
-        const isAccent = idx % 6 === 0;
-        ctx.strokeStyle = isAccent ? accent : 'rgba(245, 241, 232, 0.62)';
-        ctx.lineWidth = isAccent ? 1.7 : 1.1;
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.stroke();
-      });
-
-      // Draw vertex nodes
-      const visibleNodes = geom.nodes || projected.map((_, idx) => idx);
-      projected.forEach((p, idx) => {
-        if (!visibleNodes.includes(idx)) return;
-        ctx.fillStyle = geom.accentNodes?.includes(idx) ? accent : '#f5f1e8';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, idx === 0 ? 3.5 : 2.3, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      if (!prefersReduced) {
-        rafId = requestAnimationFrame(renderFrame);
-      }
+      // websites sway (stay readable); 3D / XR / game models spin fully
+      const isSite = sites.includes(models[active]);
+      stage.rotation.y = (isSite ? (reduced ? 0 : Math.sin(t * 0.6) * 0.3) : spin) + ptr.x * 0.5;
+      stage.rotation.x = ptr.y * 0.25;
+      stage.position.y = Math.sin(t * 1.4) * 0.08;
+      dust.rotation.y = t * 0.03;
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(loop);
     };
-
-    renderFrame();
-
-    const handleMove = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      pointerRef.current = { x: nx, y: ny, active: true };
+    // render only while the hero is on screen and the tab is visible
+    let onScreen = true;
+    const sync = () => {
+      const run = onScreen && !document.hidden;
+      if (run && !raf) loop();
+      if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
     };
-
-    const handleLeave = () => {
-      pointerRef.current.active = false;
-    };
-
-    canvas.addEventListener('mousemove', handleMove);
-    canvas.addEventListener('mouseleave', handleLeave);
+    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); });
+    io.observe(host);
+    document.addEventListener('visibilitychange', sync);
+    loop();
 
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
-      canvas.removeEventListener('mousemove', handleMove);
-      canvas.removeEventListener('mouseleave', handleLeave);
+      cancelAnimationFrame(raf); raf = 0; ro.disconnect(); io.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      host.removeEventListener('pointermove', move);
+      host.removeEventListener('pointerleave', leave);
+      scene.traverse((o) => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose?.(); });
+      renderer.dispose(); renderer.domElement.remove();
     };
   }, []);
 
+  const goto = () => (m.id ? onOpenPortfolio(m.id) : onOpenLibrary());
+
   return (
-    <div
-      className="nf-swiss-card-dark overflow-hidden"
-      style={{ backgroundColor: 'var(--nf-ink-surface)', color: 'var(--nf-paper)' }}
-    >
-      {/* Top Viewport Header */}
-      <div
-        className="px-3 py-2 border-bottom nf-rule-dark d-flex justify-content-between align-items-center nf-mono"
-        style={{ fontSize: '0.7rem', backgroundColor: 'var(--nf-ink-surface)' }}
-      >
-        <DecryptedText key={activeMode.id} text={activeMode.meta} />
-        <span className="d-inline-flex align-items-center gap-2">
-          <span>{activeMode.scope}</span>
-        </span>
-      </div>
-
-      {/* Mode Switcher Bar */}
-      <div className="px-3 pt-3 d-flex flex-wrap gap-1">
-        {MODES.map((m, idx) => {
-          const active = idx === modeIdx;
-          return (
-            <button
-              key={m.id}
-              type="button"
-              onClick={() => setModeIdx(idx)}
-              className="nf-mono border px-2 py-1"
-              style={{
-                fontSize: '0.68rem',
-                borderRadius: '999px',
-                backgroundColor: active ? 'var(--nf-paper)' : 'transparent',
-                color: active ? 'var(--nf-ink)' : 'var(--nf-muted-dark)',
-                borderColor: active ? 'var(--nf-paper)' : 'var(--nf-ink-rule)',
-                fontWeight: active ? 700 : 500
-              }}
-            >
-              {m.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Real-Time 3D Projected Wireframe Stage */}
-      <div className="nf-viewport-stage position-relative" style={{ height: 'clamp(230px, 28vw, 340px)' }}>
-        <canvas ref={canvasRef} className="w-100 h-100 d-block" style={{ cursor: 'crosshair' }} />
-        <div
-          className="position-absolute bottom-0 start-0 end-0 px-3 pb-2 d-flex justify-content-between nf-mono nf-muted-dark"
-          style={{ fontSize: '0.66rem', pointerEvents: 'none' }}
-        >
-          <span>MOVE CURSOR TO TILT</span>
-          <span className="nf-accent">{activeMode.stat}</span>
+    <div className="nf-stage">
+      <div ref={hostRef} style={{ position: 'absolute', inset: 0 }} />
+      <div className="nf-stage-caption">
+        <div>
+          <div className="nf-mono" style={{ fontSize: '0.66rem', color: 'var(--nf-muted-dark)' }}>0{mode + 1} // {m.stat}</div>
+          <strong>{m.meta}</strong>
         </div>
-      </div>
-
-      {/* Footer Strip */}
-      <div
-        className="px-3 py-2 border-top nf-rule-dark d-flex justify-content-between align-items-center"
-        style={{ backgroundColor: 'var(--nf-ink-surface)' }}
-      >
-        <span className="nf-mono nf-muted-dark" style={{ fontSize: '0.7rem' }}>
-          NXF_VIEWPORT // WEB • 3D • XR
-        </span>
-        <button
-          type="button"
-          onClick={onOpenLibrary}
-          className="btn btn-link p-0 text-decoration-none nf-mono d-inline-flex align-items-center gap-1"
-          style={{ fontSize: '0.72rem', color: 'var(--nf-paper)' }}
-        >
-          OPEN 3D LIBRARY <ArrowUpRight size={13} />
+        <button type="button" className="nf-mono" onClick={goto}>
+          {m.id ? 'VIEW CASE STUDY' : 'OPEN 3D LIBRARY'} <ArrowUpRight size={13} />
         </button>
       </div>
     </div>

@@ -15,19 +15,21 @@ export default function RotatingText({
     const id = setInterval(() => {
       setIndex((prev) => {
         const next = (prev + 1) % words.length;
-        if (onChange) onChange(next);
         return next;
       });
     }, intervalMs);
 
     return () => clearInterval(id);
-  }, [words.length, intervalMs, onChange]);
+  }, [words.length, intervalMs]);
+
+  useEffect(() => {
+    if (onChange) onChange(index);
+  }, [index]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleCycle = () => {
     if (words.length <= 1) return;
     setIndex((prev) => {
       const next = (prev + 1) % words.length;
-      if (onChange) onChange(next);
       return next;
     });
   };

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import {
   Box,
   ArrowRight,
@@ -19,7 +19,8 @@ import SpotlightCard from '../components/motion/SpotlightCard';
 import RevealOnScroll from '../components/motion/RevealOnScroll';
 import StudioMarquee from '../components/motion/StudioMarquee';
 import RotatingText from '../components/motion/RotatingText';
-import HeroViewport from '../components/HeroViewport';
+// three.js is ~140kB gzipped: load it after first paint so the headline shows instantly
+const HeroViewport = lazy(() => import('../components/HeroViewport'));
 import PipelineBlueprint from '../components/PipelineBlueprint';
 
 export default function HomePage({
@@ -28,6 +29,7 @@ export default function HomePage({
   prefillInquiry,
   clearPrefillInquiry
 }) {
+  const [heroIdx, setHeroIdx] = useState(0);
   const [portfolioFilter, setPortfolioFilter] = useState('all');
   const [formState, setFormState] = useState({
     name: '',
@@ -87,12 +89,16 @@ export default function HomePage({
                 />
                 <RotatingText
                   words={[
-                    'Web Platforms',
-                    'Real-Time 3D Worlds',
+                    'KRISAW',
+                    'DashingLoots',
+                    'Palace Homestay',
+                    'Marvel Adventures',
+                    'Real-Time 3D',
                     'Unity XR Systems',
                     'Multiplayer Games'
                   ]}
-                  intervalMs={2600}
+                  intervalMs={3200}
+                  onChange={setHeroIdx}
                 />
               </h1>
 
@@ -116,7 +122,9 @@ export default function HomePage({
             </div>
 
             <div className="col-lg-5">
-              <HeroViewport onOpenLibrary={onOpenLibrary} />
+              <Suspense fallback={<div className="nf-stage" />}>
+                <HeroViewport mode={heroIdx} onOpenPortfolio={onOpenPortfolio} onOpenLibrary={onOpenLibrary} />
+              </Suspense>
             </div>
           </div>
 
@@ -303,7 +311,7 @@ export default function HomePage({
                 <RevealOnScroll delayMs={idx * 65} className="h-100">
                   <SpotlightCard
                     className="card h-100 nf-swiss-card overflow-hidden"
-                    spotlightColor="rgba(40, 38, 34, 0.05)"
+                    spotlightColor="rgba(10, 14, 31, 0.05)"
                   >
                     {project.domain && (
                       <div className="nf-browser-bar">
@@ -393,7 +401,7 @@ export default function HomePage({
                 <RevealOnScroll delayMs={idx * 70} className="h-100">
                   <SpotlightCard
                     className="h-100 p-4 nf-swiss-card-dark d-flex flex-column"
-                    spotlightColor="rgba(124, 144, 119, 0.16)"
+                    spotlightColor="rgba(124, 108, 255, 0.16)"
                   >
                     <div className="d-flex align-items-center justify-content-between mb-3">
                       <div className="d-flex gap-1 nf-accent">

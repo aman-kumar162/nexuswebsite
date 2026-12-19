@@ -4,7 +4,7 @@ export default function SpotlightCard({
   children,
   className = '',
   style = {},
-  spotlightColor = 'rgba(124, 144, 119, 0.16)'
+  spotlightColor = 'rgba(124, 108, 255, 0.16)'
 }) {
   const cardRef = useRef(null);
 

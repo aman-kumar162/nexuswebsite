@@ -127,7 +127,7 @@ export default function ThreeDLibraryPage({ onNavigateHome }) {
                   <RevealOnScroll delayMs={idx * 50} className="h-100">
                     <SpotlightCard
                       className="card h-100 nf-swiss-card overflow-hidden"
-                      spotlightColor="rgba(40, 38, 34, 0.05)"
+                      spotlightColor="rgba(10, 14, 31, 0.05)"
                     >
                       <div className="nf-portfolio-img-wrap" style={{ height: '200px' }}>
                         <img src={asset.img} alt={asset.name} />
